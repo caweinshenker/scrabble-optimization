@@ -1,0 +1,8 @@
+5875 possible x27 spellings
+0 x27 | bag 3334030 | lines 110854 | fee reserve 500000 | 3944884/1000 -> 3944
+1 x27 | bag 3371616 | lines 819397 | fee reserve 500000 | 4691013/1000 -> 4691
+1 x27 | 11750 ordered choices | 11611 pass first cutoff | 0 support tests | max relaxation at OXYPHENBUTAZONE | 4690993/1000 -> 4690
+2 x27 | bag 3148272 | lines 1363071 | fee reserve 500000 | 5011343/1000 -> 5011
+4950-point candidates before / after extra tables: 164 / 153
+2 x27 | 34515625 ordered choices | 27763273 pass first cutoff | 180 support tests | max relaxation at NONQUANTIFIABLE OXYPHENBUTAZONE | 4999565/1000 -> 4999
+Global upper bound 4999

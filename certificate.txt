@@ -1,0 +1,82 @@
+Lexicon size: 280887
+Replay: 34 turns, 100 tiles, 4083 points
+Junctions (low bit first): H2 G8 H8 G11 H11
+Part 0 0 364  play H5 H6 H7 H8 play H9 play H10 play H3 H4 play H1 H2 H11 H12 H13 H14 H15 play G8 G9 play G10 play G11
+Part 0 1 237  play H5 H6 H7 H8 imported H2 play H9 play H1 H3 H4 H10 H11 H12 H13 play H14 H15 play G8 G9 play G10 play G11
+Part 0 2 364  play H5 H6 H7 H8 imported G8 play H9 play H10 play H3 H4 play H1 H2 H11 H12 H13 H14 H15 play G9 play G10 play G11
+Part 0 3 237  play H5 H6 H7 H8 imported H2 imported G8 play H9 play H1 H3 H4 H10 H11 H12 H13 play H14 H15 play G9 play G10 play G11
+Part 0 4 391  imported H8 play H3 H4 H5 H6 H7 H9 H10 play H1 H2 H11 H12 H13 H14 H15 play G8 G9 play G10 play G11
+Part 0 5 234  imported H8 imported H2 play H7 play H5 H6 play H9 play H1 H3 H4 H10 H11 H12 H13 play H14 H15 play G8 G9 play G10 play G11
+Part 0 6 391  imported H8 imported G8 play H3 H4 H5 H6 H7 H9 H10 play H1 H2 H11 H12 H13 H14 H15 play G9 play G10 play G11
+Part 0 7 234  imported H8 imported H2 imported G8 play H7 play H5 H6 play H9 play H1 H3 H4 H10 H11 H12 H13 play H14 H15 play G9 play G10 play G11
+Part 0 8 364  play H5 H6 H7 H8 play H9 play H10 play H3 H4 play H1 H2 H11 H12 H13 H14 H15 play G8 G9 play G10 imported G11
+Part 0 9 237  play H5 H6 H7 H8 imported H2 play H9 play H1 H3 H4 H10 H11 H12 H13 play H14 H15 play G8 G9 play G10 imported G11
+Part 0 10 364  play H5 H6 H7 H8 imported G8 play H9 play H10 play H3 H4 play H1 H2 H11 H12 H13 H14 H15 play G9 play G10 imported G11
+Part 0 11 237  play H5 H6 H7 H8 imported H2 imported G8 play H9 play H1 H3 H4 H10 H11 H12 H13 play H14 H15 play G9 play G10 imported G11
+Part 0 12 391  imported H8 play H3 H4 H5 H6 H7 H9 H10 play H1 H2 H11 H12 H13 H14 H15 play G8 G9 play G10 imported G11
+Part 0 13 234  imported H8 imported H2 play H7 play H5 H6 play H9 play H1 H3 H4 H10 H11 H12 H13 play H14 H15 play G8 G9 play G10 imported G11
+Part 0 14 391  imported H8 imported G8 play H3 H4 H5 H6 H7 H9 H10 play H1 H2 H11 H12 H13 H14 H15 play G9 play G10 imported G11
+Part 0 15 234  imported H8 imported H2 imported G8 play H7 play H5 H6 play H9 play H1 H3 H4 H10 H11 H12 H13 play H14 H15 play G9 play G10 imported G11
+Part 0 16 322  play H7 H8 imported H11 play H9 play H3 H4 H5 H6 H10 H12 H13 play H1 H2 H14 H15 play G8 G9 play G10 play G11
+Part 0 17 231  play H5 H6 H7 H8 imported H2 imported H11 play H1 H3 H4 H9 H10 H12 H13 play H14 H15 play G8 G9 play G10 play G11
+Part 0 18 322  play H7 H8 imported G8 imported H11 play H9 play H3 H4 H5 H6 H10 H12 H13 play H1 H2 H14 H15 play G9 play G10 play G11
+Part 0 19 231  play H5 H6 H7 H8 imported H2 imported G8 imported H11 play H1 H3 H4 H9 H10 H12 H13 play H14 H15 play G9 play G10 play G11
+Part 0 20 320  imported H8 imported H11 play H7 play H9 play H3 H4 H5 H6 H10 H12 H13 play H1 H2 H14 H15 play G8 G9 play G10 play G11
+Part 0 21 228  imported H8 imported H2 imported H11 play H7 play H5 H6 play H1 H3 H4 H9 H10 H12 H13 play H14 H15 play G8 G9 play G10 play G11
+Part 0 22 320  imported H8 imported G8 imported H11 play H7 play H9 play H3 H4 H5 H6 H10 H12 H13 play H1 H2 H14 H15 play G9 play G10 play G11
+Part 0 23 228  imported H8 imported H2 imported G8 imported H11 play H7 play H5 H6 play H1 H3 H4 H9 H10 H12 H13 play H14 H15 play G9 play G10 play G11
+Part 0 24 322  play H7 H8 imported H11 play H9 play H3 H4 H5 H6 H10 H12 H13 play H1 H2 H14 H15 play G8 G9 play G10 imported G11
+Part 0 25 231  play H5 H6 H7 H8 imported H2 imported H11 play H1 H3 H4 H9 H10 H12 H13 play H14 H15 play G8 G9 play G10 imported G11
+Part 0 26 322  play H7 H8 imported G8 imported H11 play H9 play H3 H4 H5 H6 H10 H12 H13 play H1 H2 H14 H15 play G9 play G10 imported G11
+Part 0 27 231  play H5 H6 H7 H8 imported H2 imported G8 imported H11 play H1 H3 H4 H9 H10 H12 H13 play H14 H15 play G9 play G10 imported G11
+Part 0 28 320  imported H8 imported H11 play H7 play H9 play H3 H4 H5 H6 H10 H12 H13 play H1 H2 H14 H15 play G8 G9 play G10 imported G11
+Part 0 29 228  imported H8 imported H2 imported H11 play H7 play H5 H6 play H1 H3 H4 H9 H10 H12 H13 play H14 H15 play G8 G9 play G10 imported G11
+Part 0 30 320  imported H8 imported G8 imported H11 play H7 play H9 play H3 H4 H5 H6 H10 H12 H13 play H1 H2 H14 H15 play G9 play G10 imported G11
+Part 0 31 228  imported H8 imported H2 imported G8 imported H11 play H7 play H5 H6 play H1 H3 H4 H9 H10 H12 H13 play H14 H15 play G9 play G10 imported G11
+Sector 0: 19 cells, 12137 states
+Part 1 2 1512  imported H8 imported H2 play A2 B2 C2 D2 E2 F2 G2 play B1 play E8 F8 G8 play B8 C8 D8 play B7 B9 B10 B11 B12 B13 B14 play A6 A7 play A4 A5 play A9 play A11 play C12 play A13 play A1 A3 A8 A10 A12 A14 A15 play D12
+Part 1 3 1465  imported H8 play G2 H2 play F2 play A2 B2 C2 D2 E2 play B1 play E8 F8 G8 play B8 C8 D8 play B7 B9 B10 B11 B12 B13 B14 play A6 A7 play A4 A5 play A9 play A11 play C12 play A13 play A1 A3 A8 A10 A12 A14 A15 play D12
+Part 1 6 1572  play B8 C8 D8 E8 F8 G8 H8 imported H2 play A2 B2 C2 D2 E2 F2 G2 play B1 play B7 B9 B10 B11 B12 B13 B14 play A6 A7 play A4 A5 play A9 play A11 play C12 play A13 play A1 A3 A8 A10 A12 A14 A15 play D12
+Part 1 7 1525  play B8 C8 D8 E8 F8 G8 H8 play G2 H2 play F2 play A2 B2 C2 D2 E2 play B1 play B7 B9 B10 B11 B12 B13 B14 play A6 A7 play A4 A5 play A9 play A11 play C12 play A13 play A1 A3 A8 A10 A12 A14 A15 play D12
+Sector 1: 39 cells, 31122 states
+Part 2 0 2081  imported G11 imported H11 play E11 F11 I11 J11 K11 L11 M11 play L10 M10 play L9 M9 play M12 M13 M14 play M8 play L3 L4 L5 L6 L7 L8 L12 play N7 N8 play N6 O6 play O5 play O7 play N10 play O9 O10 play O11 play N12 play N14 N15 play O13 O14 play O1 O2 O3 O4 O8 O12 O15 play N2
+Part 2 8 2120  imported H11 play E11 F11 G11 I11 J11 K11 L11 play L10 play L9 play M8 M9 M10 M11 M12 M13 M14 play L3 L4 L5 L6 L7 L8 L12 play N7 N8 play N6 O6 play O5 play O7 play N10 play O9 O10 play O11 play N12 play N14 N15 play O13 O14 play O1 O2 O3 O4 O8 O12 O15 play N2
+Part 2 16 2120  imported G11 play E11 F11 H11 I11 J11 K11 L11 play L10 play L9 play M8 M9 M10 M11 M12 M13 M14 play L3 L4 L5 L6 L7 L8 L12 play N7 N8 play N6 O6 play O5 play O7 play N10 play O9 O10 play O11 play N12 play N14 N15 play O13 O14 play O1 O2 O3 O4 O8 O12 O15 play N2
+Part 2 24 2082  play H11 I11 play E11 F11 G11 J11 K11 L11 M11 play L10 M10 play L9 M9 play M12 M13 M14 play M8 play L3 L4 L5 L6 L7 L8 L12 play N7 N8 play N6 O6 play O5 play O7 play N10 play O9 O10 play O11 play N12 play N14 N15 play O13 O14 play O1 O2 O3 O4 O8 O12 O15 play N2
+Sector 2: 47 cells, 336560 states
+ mask  west     H  east   sum  best over blanks
+    0    -1   364  2081    -1                -1
+    1    -1   237  2081    -1                -1
+    2  1512   364  2081  3957              3957
+    3  1465   237  2081  3783              3783
+    4    -1   391  2081    -1                -1
+    5    -1   234  2081    -1                -1
+    6  1572   391  2081  4044              4044
+    7  1525   234  2081  3840              3840
+    8    -1   364  2120    -1                -1
+    9    -1   237  2120    -1                -1
+   10  1512   364  2120  3996              3996
+   11  1465   237  2120  3822              3822
+   12    -1   391  2120    -1                -1
+   13    -1   234  2120    -1                -1
+   14  1572   391  2120  4083              4083
+   15  1525   234  2120  3879              3879
+   16    -1   322  2120    -1                -1
+   17    -1   231  2120    -1                -1
+   18  1512   322  2120  3954              3954
+   19  1465   231  2120  3816              3816
+   20    -1   320  2120    -1                -1
+   21    -1   228  2120    -1                -1
+   22  1572   320  2120  4012              4012
+   23  1525   228  2120  3873              3873
+   24    -1   322  2082    -1                -1
+   25    -1   231  2082    -1                -1
+   26  1512   322  2082  3916              3916
+   27  1465   231  2082  3778              3778
+   28    -1   320  2082    -1                -1
+   29    -1   228  2082    -1                -1
+   30  1572   320  2082  3974              3974
+   31  1525   228  2082  3835              3835
+Supplied blanks: upper bound 4083
+All 15 blank assignments: upper bound 4083
+CERTIFIED witness = 4083

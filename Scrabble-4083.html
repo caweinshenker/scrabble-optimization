@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4,083 points · Solitaire Scrabble replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182f2b;background:#f6f5ef;font:16px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1090px;margin:auto;padding:24px 30px 38px}header,.row,.ctrl,.key{display:flex;align-items:center;justify-content:space-between;gap:10px}header{border-bottom:1px solid #b1c1b9;padding-bottom:15px;margin-bottom:19px}
+h1,h2,p{margin:0}h1{font:normal clamp(29px,3.6vw,46px)/1.15 Georgia,serif;letter-spacing:-.04em}h2{font-size:21px;line-height:1.2;letter-spacing:-.03em}small,.meta{color:#4e6359;font-size:13px}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:#346755;margin-bottom:3px}.badge{font-size:14px;font-weight:700;text-align:right;color:#14543f}
+article{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);align-items:start;gap:clamp(15px,3vw,36px)}
+#grid{display:block;width:100%;height:auto;overflow:visible;font-family:Arial,sans-serif}.cell{font-size:20px;fill:#111;text-anchor:middle;font-weight:500}.axis{font-size:11.5px;fill:#486459;text-anchor:middle}.blank{font-size:11px;font-weight:700}.key{font-size:12px;justify-content:center;flex-wrap:wrap;margin:9px 0 4px;color:#415850;gap:5px 14px}.key span{display:inline-flex;align-items:center;gap:4px}.key i{width:12px;height:12px;display:inline-block;border-radius:2px}.fresh{border:2px solid #125741}.card{border-radius:15px;background:white;border:1px solid #d1dbd3;padding:19px;margin:4px 0 18px}.total{font-size:36px;font-weight:700;color:#114c3c;line-height:1.15;letter-spacing:-.04em}.points{font-size:19px;color:#126147;font-weight:700;white-space:nowrap}.move{border-top:1px solid #dfE6e2;padding-top:14px;margin-top:15px}.meta{padding-top:4px}input{width:100%;margin:12px 0 5px;accent-color:#135944;height:26px;cursor:pointer}.ctrl{gap:7px}button{min-height:42px;border-radius:8px;cursor:pointer;border:1px solid #bdccc3;background:#fff;color:#153d31;font:600 14px system-ui;padding:0 11px;touch-action:manipulation}#prev,#next{flex:1;background:#165641;color:white;border-color:#165641}button:disabled{opacity:.42;cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bb6417;outline-offset:3px}.sum{font-size:14px;margin-top:14px;color:#29483d}.sum .row{padding:3px 0}.sum strong{border-top:1px solid #dfe6e2;margin-top:5px;padding-top:8px;display:block}
+aside h2{font:normal 25px Georgia,serif;letter-spacing:-.03em;margin-bottom:8px}aside p{font-size:14px;line-height:1.5}.proof{margin:0 0 10px;background:#e1ede5;padding:13px 14px;border-radius:11px}.proof b{display:block;font-size:clamp(16px,1.67vw,19px);color:#10543e;letter-spacing:-.02em}.note{color:#495e55;font-size:13px;margin-top:9px}details{border-top:1px solid #bacbc1;margin-top:22px;padding-top:12px}summary{cursor:pointer;font-weight:650}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;margin-top:12px}td,th{padding:8px;border-bottom:1px solid #d7dfd9}td:nth-last-child(-n+2),th:nth-last-child(-n+2){text-align:right}tr.selected{background:#deebe3}td button{background:none;min-height:32px;padding:2px 7px}#turn{font-weight:700}#play{overflow-wrap:anywhere}#tiles{overflow-wrap:anywhere}
+@media(max-width:735px){main{padding:14px 12px 30px;max-width:570px}header{margin-bottom:9px;padding-bottom:10px}.badge{font-size:12px}.eyebrow{font-size:10px}article{display:block}.card{padding:12px 14px;margin-top:12px}.total{font-size:30px}input{margin:4px 0}.ctrl{gap:5px}.move{margin-top:11px;padding-top:10px}.sum{margin-top:7px}.key{display:grid;grid-template-columns:repeat(3,max-content);gap:4px 15px;font-size:11px}.key i{width:10px;height:10px}button{padding:0 8px;min-height:41px}h2{font-size:19px}.proof{margin:0 0 10px}td,th{font-size:12px;padding:6px 3px}td button{font-size:12px;padding:2px 4px}#play{font-size:clamp(15px,4.9vw,20px)}}
+
+.boardPane{min-width:0}.card,.move{min-width:0}
+#play{font-size:clamp(15px,1.78vw,21px);letter-spacing:-.035em}
+#tiles{font-size:12px}#total{white-space:nowrap}
+.blanks{text-align:center;font-size:13px;color:#405b50;margin-top:9px}
+.jump{padding:0 4px;height:auto;min-height:0;line-height:1.55;font-size:inherit;color:#14533e;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;background:transparent;border:0;border-radius:3px}
+.jump[aria-current="step"]{background:#165641;color:white;text-decoration:none}
+.proof{margin:0 0 11px}.proof p+p{margin-top:6px}
+.proof b{margin-bottom:5px}
+.short{background:#fff;border:1px solid #d1dbd3;border-radius:12px;padding:14px;margin-top:16px}
+.short p{font-size:14px;color:#324d43}
+.short strong{display:block;color:#124f40;margin-bottom:2px}
+footer{font-size:13px;color:#485e53;margin-top:18px;border-top:1px solid #bacbc1;padding-top:12px}
+@media(min-width:736px) and (max-width:920px){#play{font-size:15px}.points{font-size:16px}.card{padding:14px}.ctrl button{padding:0 8px}}
+@media(max-width:735px){.blanks{font-size:12px}.short{margin-top:12px;padding:11px 13px}#play{font-size:clamp(14px,4.35vw,19px)}.points{font-size:17px}#total{font-size:29px}aside{margin-top:14px}aside h2{font-size:23px}.row{gap:5px}.meta{overflow-wrap:anywhere}td:nth-child(3){overflow-wrap:anywhere}table{table-layout:auto}th,td{padding-inline:2px}}
+@media(max-width:365px){.key{gap:3px 8px}.points{font-size:15px}.card{padding:11px 10px}#play{font-size:13.5px}#total{font-size:27px}.ctrl button{font-size:13px;padding:0 6px}td,th{font-size:11px}}
+</style>
+<main id="replay">
+<header><div><p class="eyebrow">Solitaire Scrabble · Replay</p><h1>4,083 points</h1></div><div class="badge">34 turns · 100 tiles<br><small>10 bingos · Collins 2024</small></div></header>
+<article>
+<section class="boardPane">
+<svg id="grid" role="img" aria-label="Scrabble board with coordinates" viewBox="0 0 500 500"></svg>
+<div class="key"><span><i class="fresh"></i>New tiles</span><span><b>*</b> Blank</span><span><i style="background:#c7dbfb"></i>2× letter</span><span><i style="background:#6d9eeb"></i>3× letter</span><span><i style="background:#f3cdcc"></i>2× word</span><span><i style="background:#e26666"></i>3× word</span></div>
+<p class="blanks">The blanks score zero. S* is at E2 and F* is at B7.</p>
+</section>
+<section>
+<div class="card">
+<div class="row"><div><div id="turn"></div><small id="count"></small></div><div class="total" id="total"></div></div>
+<input type="range" id="seek" min="0" max="34" value="34" step="1" aria-label="Choose a turn">
+<div class="ctrl"><button id="start">Start</button><button id="prev">‹ Back</button><button id="next">Next ›</button><button id="end">End</button></div>
+<div class="move" aria-live="polite"><div class="row"><h2 id="play"></h2><div class="points" id="gain"></div></div><div id="tiles" class="meta"></div><div class="sum" id="breakdown"></div></div>
+</div>
+<aside id="highlights">
+<h2>20 points ahead of 4,063</h2>
+<div class="proof">
+<b>Two plays to watch</b>
+<p><button class="jump" data-turn="21">Turn 21</button> ABODING makes AB, WO and VALIDATED for 26 extra points. With the seven-tile bonus, the turn scores 104.</p>
+<p><button class="jump" data-turn="24">Turn 24</button> The F on N6 earns triple letter value in both FE and FEM. Together they score 29.</p>
+</div>
+<p>The two big edge plays changed too. <button class="jump" data-turn="14">Turn 14</button> scores 22 fewer points than before. On <button class="jump" data-turn="33">turn 33</button>, the E at O15 makes FE for an extra 15. The other turns gain 27 points combined.</p>
+</aside>
+</section>
+</article>
+<div class="short"><strong>3,583 word points + 500 in bingo bonuses = 4,083</strong>
+<p>With freely chosen tiles, 4,083 is the maximum for this letter grid. A separate calculation split the board into three parts and bounded every move order across all 15 possible blank placements. This replay gives one legal move order for the final grid.</p></div>
+<details><summary>All 34 turns</summary><table><thead><tr><th>Turn</th><th>Start</th><th>Word</th><th>Gain</th><th>Total</th></tr></thead><tbody id="log"></tbody></table></details>
+<div class="short">
+<strong>How high could a different board score?</strong>
+<p>The maximum lies between <b>4,083 and 4,999</b> with the 280,887-entry CSW24 list and a freely chosen draw. The lower number comes from this replay. The upper number allows some rows and columns to disagree about their letters and timing, so it may still be too high.</p>
+<p>A ×27 play covers all three triple-word squares along one edge in a single turn. Here that happens on turns 14 and 33. The search lets the edge words and the center change.</p>
+<table><thead><tr><th>×27 plays</th><th>Score ceiling</th></tr></thead><tbody><tr><td>None</td><td>3,944</td></tr><tr><td>One</td><td>4,690</td></tr><tr><td>Two, on opposite edges</td><td>4,999</td></tr></tbody></table>
+<p>Any higher-scoring game needs at least one ×27 play. If it reaches 4,691 it needs two. The exact maximum is still open.</p>
+</div>
+</main>
+<script>
+const moves=[{"pos":"8B","word":"LAWLIKE","tiles":{"B8":"L","C8":"A","D8":"W","E8":"L","F8":"I","G8":"K","H8":"E"},"words":[["LAWLIKE",36]],"points":86,"total":86},{"pos":"H3","word":"PROGRESS","tiles":{"H3":"P","H4":"R","H5":"O","H6":"G","H7":"R","H9":"S","H10":"S"},"words":[["PROGRESS",12]],"points":62,"total":148},{"pos":"H1","word":"UNPROGRESSIVELY","tiles":{"H1":"U","H2":"N","H11":"I","H12":"V","H13":"E","H14":"L","H15":"Y"},"words":[["UNPROGRESSIVELY",252]],"points":302,"total":450},{"pos":"2A","word":"IRRIsION","tiles":{"A2":"I","B2":"R","C2":"R","D2":"I","E2":"s","F2":"I","G2":"O"},"words":[["IRRIsION",18]],"points":68,"total":518},{"pos":"B1","word":"ER","tiles":{"B1":"E"},"words":[["ER",2]],"points":2,"total":520},{"pos":"B7","word":"fLOATAGE","tiles":{"B7":"f","B9":"O","B10":"A","B11":"T","B12":"A","B13":"G","B14":"E"},"words":[["fLOATAGE",20]],"points":70,"total":590},{"pos":"7A","word":"Ef","tiles":{"A7":"E"},"words":[["Ef",1]],"points":1,"total":591},{"pos":"A6","word":"TE","tiles":{"A6":"T"},"words":[["TE",2]],"points":2,"total":593},{"pos":"A4","word":"ROTE","tiles":{"A4":"R","A5":"O"},"words":[["ROTE",5]],"points":5,"total":598},{"pos":"9A","word":"HO","tiles":{"A9":"H"},"words":[["HO",5]],"points":5,"total":603},{"pos":"11A","word":"IT","tiles":{"A11":"I"},"words":[["IT",2]],"points":2,"total":605},{"pos":"14A","word":"EE","tiles":{"A14":"E"},"words":[["EE",2]],"points":2,"total":607},{"pos":"12B","word":"AT","tiles":{"C12":"T"},"words":[["AT",2]],"points":2,"total":609},{"pos":"A1","word":"MICROTECHNIQUES","tiles":{"A1":"M","A3":"C","A8":"C","A10":"N","A12":"Q","A13":"U","A15":"S"},"words":[["MICROTECHNIQUES",1161],["ME",12],["CLAWLIKE",51],["NA",2],["QAT",22],["UG",3]],"points":1301,"total":1910},{"pos":"12A","word":"QATS","tiles":{"D12":"S"},"words":[["QATS",26]],"points":26,"total":1936},{"pos":"9G","word":"AS","tiles":{"G9":"A"},"words":[["AS",3],["KA",7]],"points":10,"total":1946},{"pos":"10G","word":"IS","tiles":{"G10":"I"},"words":[["IS",2],["KAI",7]],"points":9,"total":1955},{"pos":"11E","word":"VALIDATE","tiles":{"E11":"V","F11":"A","G11":"L","I11":"D","J11":"A","K11":"T","L11":"E"},"words":[["VALIDATE",48],["KAIL",8]],"points":106,"total":2061},{"pos":"L10","word":"WE","tiles":{"L10":"W"},"words":[["WE",5]],"points":5,"total":2066},{"pos":"L9","word":"AWE","tiles":{"L9":"A"},"words":[["AWE",6]],"points":6,"total":2072},{"pos":"M8","word":"ABODING","tiles":{"M8":"A","M9":"B","M10":"O","M11":"D","M12":"I","M13":"N","M14":"G"},"words":[["ABODING",28],["VALIDATED",14],["WO",5],["AB",7]],"points":104,"total":2176},{"pos":"L3","word":"UNDERJAWED","tiles":{"L3":"U","L4":"N","L5":"D","L6":"E","L7":"R","L8":"J","L12":"D"},"words":[["UNDERJAWED",120],["JA",17],["DI",6]],"points":193,"total":2369},{"pos":"N7","word":"EM","tiles":{"N7":"E","N8":"M"},"words":[["EM",4],["JAM",12]],"points":16,"total":2385},{"pos":"6N","word":"FE","tiles":{"N6":"F","O6":"E"},"words":[["FE",13],["FEM",16]],"points":29,"total":2414},{"pos":"O5","word":"HE","tiles":{"O5":"H"},"words":[["HE",5]],"points":5,"total":2419},{"pos":"O5","word":"HEN","tiles":{"O7":"N"},"words":[["HEN",6],["EN",2]],"points":8,"total":2427},{"pos":"10L","word":"WOO","tiles":{"N10":"O"},"words":[["WOO",8]],"points":8,"total":2435},{"pos":"O9","word":"UT","tiles":{"O9":"U","O10":"T"},"words":[["UT",2],["WOOT",7]],"points":9,"total":2444},{"pos":"O9","word":"UTA","tiles":{"O11":"A"},"words":[["UTA",3]],"points":3,"total":2447},{"pos":"12L","word":"DIT","tiles":{"N12":"T"},"words":[["DIT",4]],"points":4,"total":2451},{"pos":"N14","word":"IF","tiles":{"N14":"I","N15":"F"},"words":[["IF",10],["GI",6]],"points":16,"total":2467},{"pos":"O13","word":"ON","tiles":{"O13":"O","O14":"N"},"words":[["ON",2],["GIN",4]],"points":6,"total":2473},{"pos":"O1","word":"OXYPHENBUTAZONE","tiles":{"O1":"O","O2":"X","O3":"Y","O4":"P","O8":"B","O12":"Z","O15":"E"},"words":[["OXYPHENBUTAZONE",1458],["JAMB",45],["DITZ",24],["FE",15]],"points":1592,"total":4065},{"pos":"2N","word":"EX","tiles":{"N2":"E"},"words":[["EX",18]],"points":18,"total":4083}],colors={"pal":{"TW":"#e26666","normal":"#ffffff","DL":"#c7dbfb","DW":"#f3cdcc","TL":"#6d9eeb"},"pos":{"TW":["A1","H1","O1","A8","O8","A15","H15","O15"],"normal":["B1","C1","E1","F1","G1","I1","J1","K1","M1","N1","A2","C2","D2","E2","G2","H2","I2","K2","L2","M2","O2","A3","B3","D3","E3","F3","H3","J3","K3","L3","N3","O3","B4","C4","E4","F4","G4","I4","J4","K4","M4","N4","A5","B5","C5","D5","F5","G5","H5","I5","J5","L5","M5","N5","O5","A6","C6","D6","E6","G6","H6","I6","K6","L6","M6","O6","A7","B7","D7","E7","F7","H7","J7","K7","L7","N7","O7","B8","C8","E8","F8","G8","I8","J8","K8","M8","N8","A9","B9","D9","E9","F9","H9","J9","K9","L9","N9","O9","A10","C10","D10","E10","G10","H10","I10","K10","L10","M10","O10","A11","B11","C11","D11","F11","G11","H11","I11","J11","L11","M11","N11","O11","B12","C12","E12","F12","G12","I12","J12","K12","M12","N12","A13","B13","D13","E13","F13","H13","J13","K13","L13","N13","O13","A14","C14","D14","E14","G14","H14","I14","K14","L14","M14","O14","B15","C15","E15","F15","G15","I15","J15","K15","M15","N15"],"DL":["D1","L1","G3","I3","A4","H4","O4","C7","G7","I7","M7","D8","L8","C9","G9","I9","M9","A12","H12","O12","G13","I13","D15","L15"],"DW":["B2","N2","C3","M3","D4","L4","E5","K5","H8","E11","K11","D12","L12","C13","M13","B14","N14"],"TL":["F2","J2","B6","F6","J6","N6","B10","F10","J10","N10","F14","J14"]}},letters='ABCDEFGHIJKLMNO',get=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
+const box={},premium={},spelling=s=>[...s].map(c=>c===c.toLowerCase()?c.toUpperCase()+'*':c).join('');
+for(const [type,squares] of Object.entries(colors.pos))for(const p of squares)premium[p]=type;
+function loc(s){return isNaN(s[0])?s+' ↓':s.slice(-1)+s.slice(0,-1)+' →'}
+const svg=get('grid');
+let shape='';
+for(let r=0;r<15;r++){
+const mid=36+32*r;
+shape+='<text class="axis" x="'+mid+'" y="13">'+letters[r]+'</text><text class="axis" x="8" y="'+(mid+4)+'">'+(r+1)+'</text>';
+for(let c=0;c<15;c++){
+const p=letters[c]+(r+1),t=premium[p],white=t==='TW'||t==='TL';
+shape+='<g id="sq'+p+'" transform="translate('+(20+32*c)+' '+(20+32*r)+')"><rect width="32" height="32" stroke="#202d2728" stroke-width=".75" fill="'+colors.pal[t]+'"/><text class="cell" x="16" y="23" style="fill:'+(white?'#fff':'#111')+'"></text><text x="24" y="12" class="blank"></text><rect x="1.5" y="1.5" width="29" height="29" rx="2" fill="none" stroke="#125741" stroke-width="2.6" visibility="hidden"/></g>';
+}}
+svg.innerHTML=shape+'<rect x="20" y="20" width="480" height="480" fill="none" stroke="#24322c" stroke-width="1.3"/>';
+for(const p in premium)box[p]=get('sq'+p).children;
+get('log').innerHTML=moves.map((m,k)=>'<tr><td><button data-turn="'+(k+1)+'" aria-label="Show turn '+(k+1)+'">'+(k+1)+'</button></td><td>'+loc(m.pos)+'</td><td>'+spelling(m.word)+'</td><td>+'+fmt(m.points)+'</td><td>'+fmt(m.total)+'</td></tr>').join('');
+let turn=moves.length;
+function draw(i){
+turn=Math.max(0,Math.min(moves.length,i));
+const m=moves[turn-1],tiles=Object.assign({},...moves.slice(0,turn).map(x=>x.tiles)),fresh=m?m.tiles:{};
+for(const p in box){
+const c=tiles[p]||'',blank=c&&c===c.toLowerCase(),nodes=box[p];
+nodes[1].textContent=c.toUpperCase();nodes[1].setAttribute('x',blank?14:16);nodes[2].textContent=blank?'*':'';nodes[3].setAttribute('visibility',p in fresh?'visible':'hidden');
+}
+get('seek').value=turn;get('seek').setAttribute('aria-valuetext','Turn '+turn+' of '+moves.length);get('turn').textContent='Turn '+turn+' of '+moves.length;get('count').textContent=Object.keys(tiles).length+' of 100 tiles';
+get('total').textContent=fmt(m?m.total:0);
+get('start').disabled=get('prev').disabled=turn===0;get('end').disabled=get('next').disabled=turn===moves.length;
+get('play').textContent=m?spelling(m.word):'Opening position';
+get('gain').textContent=m?'+'+fmt(m.points):'';
+get('tiles').textContent=m?loc(m.pos)+'  ·  '+Object.entries(fresh).map(([p,c])=>p+' '+spelling(c)).join(' · '):'Choose Next to see the opening word.';
+let parts=m?[...m.words]:[];
+if(Object.keys(fresh).length===7)parts.push(['Seven-tile bonus',50]);
+get('breakdown').innerHTML=parts.map(([s,n])=>'<div class="row"><span>'+(s==='Seven-tile bonus'?s:spelling(s))+'</span><b>'+fmt(n)+'</b></div>').join('')+(m?'<strong>'+fmt(m.total-m.points)+' + '+fmt(m.points)+' = '+fmt(m.total)+'</strong>':'');
+for(const [k,tr] of [...get('log').rows].entries())tr.classList.toggle('selected',turn===k+1);
+for(const button of document.querySelectorAll('.jump'))button.setAttribute('aria-current',+button.dataset.turn===turn?'step':'false');
+svg.setAttribute('aria-label','Turn '+turn+', '+Object.keys(tiles).length+' tiles on the board');
+}
+get('seek').oninput=e=>draw(+e.target.value);get('prev').onclick=()=>draw(turn-1);get('next').onclick=()=>draw(turn+1);get('start').onclick=()=>draw(0);get('end').onclick=()=>draw(moves.length);
+function jump(e){if(e.target.dataset.turn){draw(+e.target.dataset.turn);window.scrollTo(0,0)}}
+get('log').onclick=jump;
+get('highlights').onclick=jump;
+document.addEventListener('keydown',e=>{if(e.target===get('seek'))return;if(e.key==='ArrowLeft')draw(turn-1);if(e.key==='ArrowRight')draw(turn+1)});
+draw(moves.length);
+</script></html>

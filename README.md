@@ -1,0 +1,82 @@
+# Bounds for solitaire Scrabble
+
+**4,083 ≤ maximum ≤ 4,999** for solitaire Scrabble with the English 100-tile bag, the specified CSW24 word list and free tile selection. The lower bound is a verified 34-turn replay. The upper bound is computer-assisted. The exact maximum remains open.
+
+[Read the paper](Scrabble-Bounds.pdf) · [Markdown](Scrabble-Bounds.md) · [Compare prior work](RELATED-WORK.md) · [Inspect the score sheet](audit.txt)
+
+To step through the game, download [Scrabble-4083.html](Scrabble-4083.html) and open it locally. The board was contributed to this project. The move order was reconstructed and verified independently.
+
+| Plays collecting three triple-word squares at once | Whole-game ceiling |
+|---|---:|
+| None | 3,944 |
+| One | 4,690 |
+| Two | 4,999 |
+
+Every legal layout belongs to one of these cases. The proof includes all possible eligible edge spellings and leaves the interior open. The separate schedule experiments cannot establish global optimality.
+
+## Reproduce
+
+Use Python 3.10+ and a C++20 compiler. The default compiler is g++. Set CXX to change it. Use --serial without OpenMP. From this directory run one of these commands.
+
+```sh
+python3 run.py
+python3 run.py /path/to/CSW24.txt
+python3 run.py /path/to/CSW24.txt --all --threads 6
+```
+
+The first checks the replay and the fixed-grid certificate against the 140 listed dictionary words that occur as substrings on this grid. The second verifies the normalized dictionary hash, these substrings, the full global certificate and the coordinate-only search for the 34 turns at 4,083 and 4,084. The third repeats the schedule sweeps. Keep the full CSW24 data outside the repository. The source and normalization are in the paper. Keep file names unchanged. All accompanying checks are offline.
+
+## Other reported games
+
+All 55 distinct words in the 4,083 replay pass CSW24. The international list matters here. Eight of those spellings fail the North American NWL23 check. This project uses the international vocabulary with solitaire rules.
+
+The [literature review](RELATED-WORK.md) explains why the published 4,470 and 4,086 games do not raise the lower bound. To replay the former, compare each turn to the printed score and check the restrictions imposed by its layout, run the following command.
+
+```sh
+python3 comparisons/Check-Grant.py /path/to/CSW24.txt
+```
+
+## Global bound
+
+The core verifier needs no optimization library. It checks the price inequalities, enumerates word histories and considers every eligible outside spelling. Read pricing/checked.txt for the results. The number marked “pass first cutoff” refers to a necessary 4,084-point screen before connection charges. Use a normalized uppercase word list for these direct commands.
+
+```sh
+c++ -std=c++20 -O3 -fopenmp pricing/proof.cpp -o proof
+OMP_NUM_THREADS=6 ./proof /path/to/words pricing/prices.txt --trace 5000 2>pairs.txt
+```
+
+Each trace row has the two ordered words and the bounds in thousandths before and after extra tables. A trace includes pairs at or above the threshold after the initial support test. Evaluation can stop once a pair cannot affect either the threshold count or the maximum. The two-edge calculation is independent of the witness. The repository includes the 4,950 trace, where 153 pairs remained above the cutoff after tightening, and the 5,000 trace, where none remained. These are upper estimates. Feasibility of the surviving pairs is unknown.
+
+The price file starts with its table count. Each table stores the five-point deduction, 27 bag prices, and 18 × 15 × 27 line prices. Tile order is A–Z followed by blank. For each axis the nine line classes are the two outer lines, the middle and mirrored interior pairs from the outside in. The first three tables are for zero, one and two ×27 plays. Each extra table refines the last case. No training candidate or fixed spelling can eliminate a pair unless the independent integer checker verifies an upper bound.
+
+### Optional price fitting
+
+For new experiments only, pricing/refit.py can append another table fitted to a group of opposing edge spellings. It uses NumPy, highspy, a GNU C++20 toolchain with OpenMP, a little-endian machine and several GB of working memory. Its output must be checked. The supplied certificate is sufficient to verify the result without fitting.
+
+```sh
+python3 pricing/refit.py /path/to/CSW24.txt pricing/prices.txt pricing/threshold.txt trial.txt
+./proof /path/to/words trial.txt --trace 5000
+```
+
+## Separate schedule search
+
+Each input line consists of a name followed by one token per turn. Each tile is three characters giving its row, column (both A to O) and a dot. No letters are fixed. The solver picks a parallel set of full-length runs for early branching. It retains every mandatory perpendicular and temporary word in the inner search. The number of full-length words can be zero. The program expects 100 unique squares.
+
+```sh
+c++ -std=c++20 -O3 -fopenmp search.cpp -o search
+python3 encode.py witness.moves >example
+./search /path/to/words 4083 <example >results
+python3 recover.py example results /path/to/words recovered
+```
+
+Use a fresh directory for recovered games. The script refuses to replace existing files.
+
+The timing fixes each square's total scoring coefficient. An upper bound adds the full budget of tile prices and, for every vacant cell, the best excess of its contribution over its price. For a fixed letter, a blank can replace its contribution by zero. Count mandatory blanks per letter and subtract the smallest losses. Prune excess demand above two or an upper bound below the cutoff.
+
+At a full assignment of parallel lines, place required blanks at the smallest coefficients. Decompose the remaining tile values into increments between 0, 1, 2, 3, 4, 5, 8 and 10. For each increment, assign the qualifying printed tiles to the largest remaining weights. Allow each spare blank to release an eligible printed tile from a low-weight cell. Independent decisions for different increments can only overestimate the attainable value. The inner search propagates dictionary constraints, joins consistent word assignments, and assigns physical blanks at minimal loss at each leaf. A zero in the best field means no score returned at the cutoff. DONE indicates exhaustive threshold search. A nonzero optional comparison limit can cause OPEN, which proves no upper bound.
+
+The 19,069 named cases in schedules comprise the 19,060 archived schedules plus nine controls, with some identical schedules. File lift records the 4,057 cutoff and full records 4,084. The highest control scored 4,083 and the archived subset reached 4,057. File variations records the additional 1,074 selected tests in alternate. None reached 4,084. Across both inputs there are 20,140 distinct schedules. This evidence is separate from the global proof.
+
+## Fixed-grid certificate
+
+For the witness.board letter grid, partition.cpp assigns central vertical words in H and G8–G11 and the short AS and IS crosses to the central sector. Other words belong to the west or east sector. Each of five junctions H2, G8, H8, G11 and H11 may be supplied along either direction. For each of the 32 masks, incoming tiles can arrive without local support in the receiving sector. The supplier accounts for the actual placement. Each real history projects to these three weaker problems. Maximizing them independently relaxes synchronization. Their sum bounds that mask. The best sum over all masks and all 15 blank assignments is exactly 4,083. The legal witness attains it. The replay and trace are in audit.txt and certificate.txt.
