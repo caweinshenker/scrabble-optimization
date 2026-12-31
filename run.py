@@ -47,10 +47,9 @@ def main():
         fixed=run([part,src,'witness'],stdout=subprocess.PIPE).stdout
         print('\n'.join(fixed.strip().splitlines()[-3:]),flush=True)
         if not args.wordfile:return
-        proof=compile('pricing/proof.cpp',True)
-        result=run([proof,src,'pricing/prices.txt'],stdout=subprocess.PIPE).stdout
-        print(result,flush=True)
-        if result!=Path('pricing/checked.txt').read_text():raise ValueError('Global proof differs')
+        proof=[sys.executable, "-B", "paper/anc/reproduce.py", src, "--threads", str(args.threads)]
+        if args.serial:proof.append("--serial")
+        run(proof)
         solver=compile('search.cpp',True)
         one=td/'solo'
         one.write_text('witness '+blocks(history)+'\n')

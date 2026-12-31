@@ -1,0 +1,693 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.1in,includeheadfoot,headheight=14pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,enumitem,graphicx,tikz,fancyhdr}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{194A6C}
+\usepackage[colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Bounding the maximum score in solitaire Scrabble with a fixed lexicon},
+ pdfauthor={Colin Weinshenker},pdfsubject={Combinatorial optimization and computer-assisted proof}}
+\input{values}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Solitaire Scrabble with a fixed lexicon}
+\fancyhead[R]{\small C. Weinshenker}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\blank}{\ast}
+\newcommand{\lex}{\mathcal D}
+\newcommand{\lineset}{\mathcal L}
+\newcommand{\word}[1]{\texttt{#1}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\opt}{\operatorname{OPT}}
+\newcommand{\ext}[2]{\href{#1}{#2}}
+\newcommand{\dig}[1]{\par\smallskip\noindent{\small\ttfamily #1}\par\smallskip}
+\DeclareMathOperator{\runs}{runs}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Bounding the maximum score in\\[3pt] solitaire Scrabble with a fixed lexicon\par}
+\vspace{10pt}
+{\large Colin Weinshenker\par}
+\vspace{4pt}
+31 December 2026
+\end{center}
+\begin{abstract}
+We study the maximum cumulative score of one player who may choose up to
+seven tiles per turn from the remaining English Scrabble bag. The lexicon
+applies to every intermediate word. A legal play sequence gives 4083 points.
+We prove a computer-assisted upper bound of \bound{} for a specified
+280\,887-word transcription of CSW24. A backward recurrence bounds the
+score accumulated within each final run of letters. A price inequality
+then couples the row and column calculations through the common tile
+supply. The resulting certificate consists of three integer tables,
+one for each possible number of plays that cover three triple-word
+squares at once. Two implementations verify the tables without a
+linear programming solver. The exact optimum remains open.
+\end{abstract}
+
+\section{Introduction}
+A completed Scrabble board records the letters that survived, but omits
+the words that scored along the way. For example, a player may score
+\word{HE}, extend it to \word{HEN}, and later incorporate both into
+\word{OXYPHENBUTAZONE}. The intervening moves also decide which
+premiums remain available. Thus a feasible solution is a history.
+
+We use the free tile selection and final penalty of the 2014
+\emph{Alphabet City Light} contest~\cite{rules} with a fixed, more recent
+lexicon. Write $\opt(\lex)$ for the maximum in Section~\ref{model} and
+$\lex_{24}$ for the exact input identified in Appendix~\ref{repro}.
+
+\begin{theorem}[Main result]\label{main}
+For the English bag and board specified below,
+\[
+                 4083\ \leq\ \opt(\lex_{24})\ \leq\ \bound .
+\]
+Both inequalities also hold if every tile must be used.
+\end{theorem}
+
+The lower certificate is a reconstruction of a contributed board.
+The upper certificate covers all legal histories, including those with
+unused tiles. Its evaluation does not fix a central word, an edge
+spelling or a sequence of plays. The essential reduction is to price the
+two uses of each physical tile together, while maximizing the two
+directions separately. Sections~\ref{geometry}--\ref{certificate} prove the
+reduction. Section~\ref{results} gives the finite computation.
+
+The distinction between a move and a game matters here. A single
+turn in the witness earns 1592 points, but it requires old letters
+whose placements also scored. Maximizing the last word alone discards
+those rewards. The recurrence retains them and bounds the total even
+when the best histories of different lines cannot occur together.
+
+\clearpage
+\section{The optimization problem}\label{model}
+Let $G=[15]^2$ have horizontal and vertical unit edges, with rows numbered
+from the top and columns from the left. Write $\lineset$ for its 30
+oriented lines, read rightward or downward. The alphabet is
+$\Sigma=\{\mathrm A,\ldots,\mathrm Z\}$, and $T=\Sigma\cup\{\blank\}$
+is the set of physical types. The blank $\blank$ displays one chosen
+letter permanently. Let $b_t$ and $v_t$ be the supply and face value of
+type $t$. In alphabetical order followed by the blank, these are
+\[
+\begin{aligned}
+b&=(9,2,2,4,12,2,3,2,9,1,1,4,2,6,8,2,1,6,4,6,4,2,2,1,2,1,2),\\
+v&=(1,3,3,2,1,4,2,4,1,8,5,1,3,1,1,3,10,1,1,1,1,4,4,8,4,10,0).
+\end{aligned}
+\]
+For $p=(r,c)$ put $(i,j)=\operatorname{sort}(\min(r,16-r),\min(c,16-c))$
+in increasing order. The letter factor $\lambda_p$ and word factor
+$\omega_p$ equal one except as follows~\cite{rules}.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Factor & Pairs $(i,j)$\\
+\midrule
+$\lambda_p=2$ & $(1,4),(3,7),(4,8),(7,7)$\\
+$\lambda_p=3$ & $(2,6),(6,6)$\\
+$\omega_p=2$ & $(2,2),(3,3),(4,4),(5,5),(8,8)$\\
+$\omega_p=3$ & $(1,1),(1,8)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{definition}[State and move]\label{move}
+A state $X$ assigns to each occupied square $p$ a pair
+$(t_p,a_p)\in T\times\Sigma$ with $t_p\in\{a_p,\blank\}$.
+Write $n_t(X)$ for its physical counts. A \emph{run} is a maximal
+nonempty interval of occupied squares in a line. A move $X\to Y$
+extends $X$ without changing previous assignments. With
+$P=\dom Y\setminus\dom X$, it satisfies the following conditions.
+\begin{enumerate}[label=(\roman*)]
+\item $1\le |P|\le7$, $n_t(Y)\le b_t$ for all $t$, and some run of
+      length at least two in $Y$ contains $P$.
+\item $\dom Y$ is connected in $G$. On the first move it contains
+      $(8,8)$, the centre square H8.
+\item Every run of length at least two in $Y$ spells a member of
+      $\lex\subseteq\bigcup_{i=2}^{15}\Sigma^i$.
+\end{enumerate}
+\end{definition}
+
+Let $\mathcal W(Y,P)$ consist of every run in $Y$ of length at least
+two meeting $P$, in either direction. The reward is
+\begin{equation}\label{reward}
+s(X,Y)=50\ind{|P|=7}+
+\sum_{I\in\mathcal W(Y,P)}
+  \left(\prod_{p\in I\cap P}\omega_p\right)
+  \left(\sum_{p\in I} v_{t_p}\lambda_p^{\ind{p\in P}}\right).
+\end{equation}
+In particular, a single fresh tile can score two words. A blank activates
+word premiums even though its face value is zero.
+
+A history starts at the empty state and ends when the bag is empty
+or no legal move remains. Its score is the sum of the rewards less
+$\sum_t v_t(b_t-n_t(X_{\rm end}))$. Equivalently, $\opt(\lex)=V(\varnothing)$,
+where
+\begin{equation}\label{exact}
+ V(X)=
+ \begin{cases}
+ -\sum_t v_t(b_t-n_t(X)),& X\text{ terminal},\\
+ \max_{X\to Y}\bigl(s(X,Y)+V(Y)\bigr),&\text{otherwise}.
+ \end{cases}
+\end{equation}
+The recursion is finite because each arc consumes at least one of 100
+tiles. Equation~\eqref{exact} specifies the objective exactly. The
+smaller recursions below evaluate a relaxation of it. Allowing voluntary stopping would leave the optimum unchanged. Each extension earns a nonnegative reward and cannot increase the penalty.
+
+\section{Geometry and projection}\label{geometry}
+Call a scored word a \emph{triple-edge word} if its fresh tiles cover
+three triple-word squares, giving a factor of $3^3=27$. Let $q$ count
+such words in a history.
+
+\begin{lemma}[Exhaustive cases]\label{edge}
+We have $q\in\{0,1,2\}$. When $q=2$ the two lines are opposite edges.
+After a possible transposition we may take every triple-edge word
+to be horizontal, without reversing any spelling.
+\end{lemma}
+\begin{proof}
+Only an outside line contains three triple-word squares. They are the
+two corners and the midpoint, so the whole line must be filled when it
+scores. All three must be fresh. Two adjacent edges share a corner
+which cannot be fresh on two turns. Nor can the same move supply three
+fresh tiles on each of two different lines. This leaves at most two
+opposite edges. The map $(r,c)\mapsto(c,r)$ preserves the premiums,
+the centre, adjacency and the order of the letters along each line.
+\end{proof}
+
+The restrictions in Table~\ref{caps} apply to every event in the
+indicated line. On an edge designated to score 27, we also require
+the final event to have factor 27. The choice of which single edge
+to designate is addressed in Section~\ref{certificate}.
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$q$ & Rows 1 and 15 & Columns 1 and 15 & Row 8 & Column 8\\
+\midrule
+0 & $9,9$ & $9,9$ & 9 & 9\\
+1 & $27,9$ in either order & $9,9$ & 9 & 3\\
+2 & $27,27$ & $3,3$ & 9 & 3\\
+\bottomrule
+\end{tabular}
+\caption{Upper limits on the product of fresh word factors. The other
+lines have at most two double-word squares.}\label{caps}
+\end{table}
+
+\begin{lemma}[Admissible projected events]\label{capsproof}
+The limits in Table~\ref{caps} hold. In a middle line, a scored event
+adding H8 has no old letters. For $q=2$, a vertical event supplying
+a corner adds only one tile in that column.
+\end{lemma}
+\begin{proof}
+H8 arrives in the opening move. A run containing H8 and a boundary
+square has length at least eight, too long for that move. Later only
+the two boundary triples can contribute word factors on a middle line.
+When $q\ge1$, the edge midpoint of at least one such triple in
+column 8 is supplied by a horizontal move. Its projection cannot
+supply the other triple in that column. For $q=2$ the same reasoning
+applies to both corners of each outside column. A single event there
+can collect at most one triple. The other limits follow by inspecting
+the board and excluding a third or an undesignated triple-edge word.
+\end{proof}
+
+\subsection{Assigning rewards to lines}
+Project each move onto the lines it meets. Each such line receives
+one tile or the entire move in a single run. An isolated tile scores
+zero in that direction. Only a line receiving seven tiles earns
+the bonus. For an event of size $k$, deduct
+$f k\ind{k\ge2}$, where $f\ge0$. Write $A_\ell$ for the sum of the
+adjusted rewards on line $\ell$.
+\begin{lemma}[Reserve]\label{reserve}
+For every legal history of score $S$,
+\begin{equation}\label{reserveeq}
+                  S\le 100f+\sum_{\ell\in\lineset}A_\ell .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each term of~\eqref{reward} is assigned once. A tile can belong to a
+multi-tile event in at most one direction. The total deduction is
+therefore at most $100f$. Omitting the nonnegative final penalty
+can only increase the estimate.
+\end{proof}
+We use $f=5$ in all three tables. Two independently optimized
+lines might each collect a seven-tile bonus using the same square.
+The deduction limits the advantage of such incompatible histories.
+
+\section{A recurrence for the history of a run}\label{history}
+Fix a case and a line $\ell$. Each position below refers to its
+physical square on that line. For a word $w$ on $I$, let $w_p$ be its letter at $p$
+and $\#_a(w)$ the count of $a$. Discard a word if
+$\sum_{a\in\Sigma}(\#_a(w)-b_a)_+>2$, since even that word alone
+would require at least three blanks. Write $H(I,w)$ for an upper estimate of
+the adjusted history within $I$, evaluated as if every displayed
+letter were printed. Set $H(I,w)=0$ for a singleton and $-\infty$
+for an inadmissible nonsingleton.
+
+For $|I|\ge2$ take $w\in\lex$. Choose a nonempty set $P\subseteq I$
+of at most seven positions for its last event. The maximal intervals
+of $I\setminus P$ form $\runs(I\setminus P)$. Each nonsingleton
+among them must spell a dictionary word. Apply the restrictions of
+Lemma~\ref{capsproof} to this event. Put $k=|P|$ and
+\begin{align}
+ m(P)&=\prod_{p\in P}\omega_p,\qquad
+ F(w,P)=\sum_{p\in I}v_{w_p}
+      +\sum_{p\in P}(\lambda_p-1)v_{w_p},\label{factors}\\
+ g(w,P)&=\max\{1,\ m(P)F(w,P)+50\ind{k=7}-fk\ind{k\ge2}\}.\label{event}
+\end{align}
+Replacing smaller scores by one weakens the bound. It permits zero
+to encode an infeasible nonsingleton in the implementation.
+For each terminal multiplier $m$ define
+\begin{equation}\label{dp}
+ H_m(I,w)=
+ \max_{\substack{P\ {\rm admissible}\\m(P)=m}}
+ \left[g(w,P)+
+ \sum_{J\in\runs(I\setminus P)}H(J,w|_J)\right],
+ \qquad H(I,w)=\max_m H_m(I,w).
+\end{equation}
+An empty maximum is $-\infty$. The designated edge requirement
+$m=27$ applies only at the final run of that line. Its shorter
+predecessors may use other factors.
+
+\begin{lemma}[Last event]\label{last}
+Suppose a nonsingleton run on $I$ spelling $w$ has just formed with multiplier
+$m$. Its adjusted history within $I$ is bounded above by
+\begin{equation}\label{blankloss}
+       H_m(I,w)-m\sum_{\substack{p\in I\\ t_p=\blank}}v_{w_p}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Consider the actual last event and remove its new positions $P$.
+The two exterior neighbours of $I$, if on the board, are empty
+when this run forms. They were empty earlier by monotonicity.
+Likewise all positions in $P$ were empty earlier.
+Hence no earlier scored interval meeting $I$ extended outside it or
+crossed any of these gaps. The same holds for a multi-tile placement,
+since all its new tiles lie in one resulting run.
+
+Thus every earlier event of the line within $I$ belongs to exactly
+one component $J$ of $I\setminus P$. A singleton component earned
+zero. Induction on $|I|$ bounds every longer component by
+$H(J,w|_J)$, discarding any earlier blank losses. In the final
+event, replacing a blank by its printed letter increases the word
+score by at least $m v_{w_p}$ even if the tile is old. Neither
+the bonus nor the deduction changes. Equation~\eqref{event} rounds
+the printed estimate only upward. The actual $P$ occurs in
+\eqref{dp}, proving~\eqref{blankloss}.
+\end{proof}
+
+\begin{example}\label{oxexample}
+On turn 33 of the witness, the old runs in column O are
+\word{HEN}, \word{UTA} and \word{ON}. The seven new positions
+are $1,2,3,4,8,12,15$. The two fresh double-letter squares add
+$3+10$ to the printed sum of $41$, so $mF=27\cdot54=1458$.
+The contribution in~\eqref{event} is $1458+50-35=1473$.
+The crosses are accounted for in their respective rows.
+\end{example}
+
+\section{A certificate for the whole board}\label{certificate}
+An independent maximizer for each line could spend the single Z many
+times. We impose a common budget for physical tiles, using a form of
+Lagrangian relaxation~\cite{fisher}. The certificate assigns a
+nonnegative price $B_t$ to each type and signed prices $R_{p,t},C_{p,t}$
+to the two uses of that type at a square. Its local condition is
+\begin{equation}\label{local}
+              R_{p,t}+C_{p,t}\le B_t
+          \qquad(p\in G,\ t\in T).
+\end{equation}
+For line $\ell$ let $\pi_{p,t}$ mean $R_{p,t}$ on a row and $C_{p,t}$
+on a column. All prices here are in points.
+
+\subsection{Charging a final interval}
+For a nonsingleton interval $I$ define
+\begin{equation}\label{interval}
+ U_\ell(I)=\max_{w,m}
+ \left[ H_m(I,w)-
+   \sum_{p\in I}\min\{\pi_{p,w_p},\,\pi_{p,\blank}+m v_{w_p}\}
+ \right].
+\end{equation}
+The maximum ranges over dictionary words of length $|I|$ and feasible
+multipliers. A designated edge permits only the full interval with
+$m=27$. On other lines set
+$U_\ell(\{p\})=\max_{t\in T}(-\pi_{p,t})$.
+Forbidden intervals have value $-\infty$.
+
+For each displayed letter the two terms in the minimum correspond to a
+printed tile and a blank. By Lemma~\ref{last} the latter costs at least
+$m v_{w_p}$ in lost score in addition to its price. Taking the cheaper
+option independently can only raise the net estimate. In particular it
+is safe to allow more than two blank choices here even though the
+physical bag contains exactly two.
+
+Number positions on $\ell$ from 1 to 15. Let $D_\ell(-1)=D_\ell(0)=0$
+and for $1\le j\le15$ set
+\begin{equation}\label{pack}
+ D_\ell(j)=\max\left\{D_\ell(j-1),\
+   \max_{1\le i\le j}\bigl(D_\ell(i-2)+U_\ell([i,j])\bigr)\right\}.
+\end{equation}
+If $j$ is occupied at the end of the prefix, its last run $[i,j]$
+must be separated from earlier runs by an empty square. Otherwise we
+can omit $j$. This proves~\eqref{pack} by induction. The option to
+omit every run, even on a designated edge, permits discarding negative
+interval values. It can only increase an upper bound.
+
+\begin{theorem}[Line certificate]\label{dual}
+Fix a case of Lemma~\ref{edge} and its designated edges.
+For every price table satisfying~\eqref{local} and $B\ge0$,
+the score of every history in the case is at most
+\begin{equation}\label{bound}
+           \Phi=100f+\sum_{t\in T}b_t B_t+
+                           \sum_{\ell\in\lineset}D_\ell(15).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $X$ be the final state. Every event of a line belongs to one
+of its final runs, since occupied squares persist. By
+Lemma~\ref{last} and~\eqref{interval}--\eqref{pack},
+\[
+ A_\ell-\sum_{p\in\ell\cap\dom X}\pi_{p,t_p}\le D_\ell(15).
+\]
+Adding over $\ell$ charges each occupied square once in each direction.
+The charge restored to the score is at most
+\[
+ \sum_{p\in\dom X}(R_{p,t_p}+C_{p,t_p})
+ \le \sum_{t\in T}n_t(X) B_t\le\sum_{t\in T}b_t B_t.
+\]
+The first inequality uses~\eqref{local}, the second uses nonnegativity
+and the physical counts. Lemma~\ref{reserve} completes the proof.
+\end{proof}
+
+\paragraph{A single designated edge.}
+For $q=1$ the stored table designates row 1. We also check
+\eqref{local} after exchanging the \emph{row prices} of rows 1 and 15
+while keeping all column prices unchanged. These rows have identical
+premium patterns. Exchanging their designations and prices exchanges
+their two maxima. Column restrictions do not depend on which row is
+designated. Thus the same sum covers both choices. Reflecting the
+letters of a board would generally invalidate its words.
+
+\subsection{How prices are found}
+For an explicit linear formulation, let $\mathcal C_\ell$ be the
+finite set of collections of separated final intervals on $\ell$
+allowed in~\eqref{interval}--\eqref{pack}. Each nonsingleton has a
+spelling and multiplier with finite $H_m$. Choose a printed tile or a blank
+independently at each position, ignoring global counts.
+Include the empty collection. For
+$c\in\mathcal C_\ell$ let $h_c$ sum its $H_m$ values less its terminal
+blank losses, with zero gross score for singletons, and let $x^c_{p,t}$
+indicate its tile choices. Equations~\eqref{interval}--\eqref{pack}
+evaluate the largest of a finite family of affine functions.
+Consequently one may seek a certificate by solving
+\begin{equation}\label{lp}
+\begin{aligned}
+\min_{B,R,C,z}\quad & 100f+\sum_t b_t B_t+\sum_\ell z_\ell\\
+\text{subject to}\quad
+ & B\ge0,\quad R_{p,t}+C_{p,t}\le B_t && (p\in G,\ t\in T),\\
+ & z_\ell+\sum_{p\in\ell,\,t\in T}\pi_{p,t}x^c_{p,t}\ge h_c
+       &&(\ell\in\lineset,\ c\in\mathcal C_\ell).
+\end{aligned}
+\end{equation}
+For $q=1$ include the exchanged form of~\eqref{local} too.
+Equivalently one can cover each interval $[i,j]$ by nonnegative
+weights on indices $i-1,\ldots,j$, and minimize their sum on each
+line. These index sets are disjoint for separated intervals.
+Indeed, set $a_k=D_\ell(k)-D_\ell(k-1)$ for $k=0,\ldots,15$.
+By~\eqref{pack}, $\sum_{k=i-1}^{j}a_k=D_\ell(j)-D_\ell(i-2)
+\ge U_\ell([i,j])$, and the weights sum to $D_\ell(15)$.
+
+The numerical search used HiGHS~\cite{highs} to propose prices by
+adding violated interval inequalities. For $q=2$ we started from
+prices shared across reflected positions~\cite{software} and let
+all 225 positions vary separately, with opposite adjustments to
+the two directions at the same square. The dictionary need not
+be closed under reversal, so equal premium patterns alone give no
+reason to impose equal prices. We retained integer tables after
+rounding and evaluated~\eqref{bound} anew. Optimality of the linear
+program and the numerical accuracy of its solver are unnecessary
+for Theorem~\ref{dual}.
+
+\section{Computed bounds and their verification}\label{results}
+\begin{proposition}[Finite calculation]\label{finite}
+On $\lex_{24}$, the three tables identified in Appendix~\ref{repro}
+satisfy~\eqref{local} and give the following values of~\eqref{bound}.
+All decimals are exact.
+\begin{center}\normalfont
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+$q$ & $\sum_t b_tB_t$ & $\sum_\ell D_\ell(15)$ & $100f$ & $\Phi$ & $\lfloor\Phi\rfloor$\\
+\midrule
+0 & 3334.030 & 110.854 & 500 & 3944.884 & 3944\\
+1 & 3371.616 & 819.397 & 500 & 4691.013 & 4691\\
+2 & \budgettwo & \linestwo & 500 & \tight & \bound\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\begin{proof}[Computer-assisted verification]
+For each table, check all $225\cdot27$ local inequalities, the bag
+prices and, where applicable, the exchanged inequalities. Process
+dictionary words by increasing length. For each length $n$,
+enumerate all nonzero $n$-bit masks with at most seven bits set.
+A mask specifies $P$ uniquely. Its maximal zero intervals determine
+the old runs. A dictionary lookup and the previously computed
+shorter histories decide whether these intervals are admissible.
+
+For each start position and each premium pattern with its restrictions,
+apply~\eqref{dp}, retaining maxima by $m$. Update~\eqref{interval}
+for each corresponding physical line with its own prices. Finally
+run~\eqref{pack} and sum~\eqref{bound}. Of the 5956 words of length
+15, exactly 5875 admit a factor-27 split in this relaxation.
+The computation considers all of them on each designated edge.
+
+The first implementation enumerates masks directly. The second
+chooses the fresh positions recursively from right to left and
+tests the intervening old runs as it goes. It may discard a terminal
+multiplier if a smaller admissible multiplier for the same word and
+interval gives at least as large a gross history score, since each minimum in~\eqref{interval} is
+nondecreasing in $m$. The two implementations agree on all 90
+line maxima and the three budgets. The ancillary files provide the
+integer inputs, source code and per-line results.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Multiply out~\eqref{reward} for the moves of Appendix~\ref{witness}
+and check Definition~\ref{move} after each move. The 34 moves use
+the whole bag. Their 56 word occurrences earn 3583 points, with
+ten seven-tile bonuses and zero penalty. This gives
+$3583+10\cdot50=4083$. For the upper bound, every legal history
+belongs to one case of Lemma~\ref{edge}. Theorem~\ref{dual} and
+Proposition~\ref{finite} give a maximum upper estimate of $\tight$.
+The score is integral, so it cannot reach $\until$. Restricting to
+all-tile histories preserves the witness and cannot increase the
+maximum.
+\end{proof}
+
+\begin{corollary}
+Every improvement on 4083 must score at least one triple-edge word.
+Every game scoring at least 4692 must score two on opposite edges.
+\end{corollary}
+\begin{proof}
+The cases $q=0$ and $q=1$ are bounded by 3944 and 4691, respectively.
+\end{proof}
+
+\section{Comparison and limitations}\label{prior}
+The 2014 contest report lists a winning score of 4037 and Nathan
+Hedt's later 4054~\cite{report}. The latter uses the same two long
+edge words as the 4083 construction. The contest used its own
+Collins list. The relevant comparison here is by replay against
+$\lex_{24}$, under which Hedt's 4054 sequence also passes.
+Grant's reported 4470 construction~\cite{grant} uses several dictionaries.
+For instance its second turn forms \word{ELAEINE}, absent from
+$\lex_{24}$~\cite{software}. Root's account of a 5876 construction
+allows arbitrary strings~\cite{root}. Stanley's conjectural 5898
+also allows arbitrary future words~\cite{stanley}. The complexity
+result of Lampis, Mitsou and So\l tys~\cite{lampis} concerns a
+generalized game with a specified tile order. It supplies no numerical
+ceiling for this instance.
+
+An earlier version of this project's code~\cite{software} gave
+4999 by checking ordered pairs of edge spellings and imposing extra
+crossing conditions. The present certificate achieves a smaller
+global ceiling using the 30 separate line calculations. For the
+one-edge case the older crossing calculation gives 4690, one point
+tighter than the simpler table used here. That distinction has no
+effect on the maximum over cases.
+
+The remaining gap of $\gap$ points is a gap between certificates.
+The maximizing rows and columns may disagree on a square's occupancy,
+letter, blank assignment or time of arrival. The local price inequality
+bounds the cost of a consistent history without forcing separate
+maximizers to agree. No attainment or priority claim is made.
+A natural strengthening would require consistency of neighbouring
+line histories at the same time as tile accounting.
+
+\paragraph{Provenance and computational assistance.}
+The 4083 board was supplied privately. The move order was reconstructed
+and checked against the specified list. OpenAI's ChatGPT and Codex
+were used extensively to develop the argument, generate and test the
+software, search for prices, review sources and draft the manuscript.
+The two programs implement different enumeration procedures within
+the same project. Their agreement is an internal reproducibility
+check. The proof relies on the stated mathematics and executable
+integer calculations.
+\clearpage
+\appendix
+\section{The lower certificate}\label{witness}
+Read a number followed by a letter across, and a letter followed by a
+number down. A move gives the whole resulting word in its direction.
+Lowercase letters mark the blanks at E2 and B7. The colours show
+word (W) and letter (L) factors, including those already used.
+\input{witness}
+The two triple-edge words run down columns A and O. Transposing this
+board gives the orientation used in Table~\ref{caps}. On turn 33 the
+three crosses \word{JAMB}, \word{DITZ} and \word{FE} earn 45, 24 and
+15. The turn scores $1458+45+24+15+50=1592$.
+\clearpage
+\section{Reproduction protocol}\label{repro}
+\paragraph{Lexicon.}
+The input is the \ext{https://github.com/Josephacoyne/wordmaster_-csw24-trainer/blob/a0c6d0527bea0971e07ad724e4e001c60187fb7f/CSW24.txt}{archived revision of \texttt{CSW24.txt}}~\cite{data}.
+Read UTF-8, discard an optional initial byte-order mark, split on
+whitespace, convert to uppercase, remove duplicates and sort in ASCII
+order. Write one word per line with LF endings, including a final LF.
+There are 280\,887 entries of lengths 2 through 15. The SHA-256 digest is
+\dig{4200a40a888042ac4fa95d42ed3de82952301401df62c395180cdc2e67d63893}
+The theorem refers to this finite set. A regional or later list may
+change both bounds. The complete word list is external to the archive.
+
+\paragraph{Certificate format.}
+The file \texttt{anc/prices.txt} contains whitespace-separated integers.
+The initial 3 counts tables, ordered by $q=0,1,2$. Each begins with
+the unscaled fee 5, then 27 bag prices and $30\cdot15\cdot27$
+local prices, all prices scaled by 1000. The nesting order is line,
+position, type. Rows 1 through 15 precede columns A through O.
+Positions increase in reading order. Types run from A to Z, then
+the blank. The SHA-256 digest of the supplied file is
+\dig{\hashprices}
+
+\paragraph{Execution.}
+From the unpacked source directory, run the following command with
+Python 3.10 or later and a C++20 compiler available as \texttt{g++}.
+\begin{center}
+\texttt{python3 anc/reproduce.py /path/to/CSW24.txt}
+\end{center}
+The driver checks the digests, replays the history, verifies the
+final grid and builds both checkers. The option \texttt{--serial}
+omits OpenMP. No solver, network connection or precomputed history
+table is used. The output records each scaled $D_\ell(15)$ and
+the three table totals. The expected per-line values are in
+\texttt{anc/expected.txt}.
+
+\paragraph{Arithmetic and coverage.}
+The direct checker uses at most $15(27\cdot15\cdot30+50)=183000$
+as a crude upper bound on an unpriced history. There are at most
+15 events, each letter contributes at most 30 before word factors,
+and the largest word factor is 27. Thus signed 32-bit integers suffice
+for these histories. Local prices have absolute value at most
+$10^6$ in the input units. Priced sums use signed 64-bit integers.
+The number of possible masks is
+\[
+  \sum_{w\in\lex_{24}}(16-|w|)
+       \sum_{k=1}^{\min(7,|w|)}\binom{|w|}{k}=1\,594\,171\,217
+\]
+per line pattern before dictionary and
+premium tests. Splits for a spelling are shared across start positions.
+The integer result uses a single floor after taking the sum for each
+case. No intermediate line maximum is rounded down.
+
+\clearpage
+\subsection*{An independent count of admissible edge words}
+A factor-27 word requires positions 1, 8 and 15 to be new. This
+leaves two six-letter blocks and capacity for four more tiles.
+Four of the 5956 length-15 spellings exceed the bag even with two
+blanks. For each remaining spelling, let $d(u)$ be the fewest new
+positions in a block $u$ that leave only singletons or dictionary
+words as old runs. Set $d(u)=0$ for an empty block, a singleton or
+a dictionary word. Otherwise, split at the first new tile and use
+\[
+ d(u)=1+\min_{\substack{1\le i\le |u|\\ i\le2\ \text{or}\ u_{1:i-1}\in\lex_{24}}}
+                  d(u_{i+1:|u|}).
+\]
+Here $u_{a:b}$ includes both endpoints and is empty for $a>b$.
+Each surviving run has length at most six, so it can be formed
+in one earlier event in the line relaxation. The sum $d$ over the
+two blocks has the following distribution.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$d$ & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+Spellings & 4 & 142 & 1849 & 2764 & 1116 & 74 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entries with $d\le4$ sum to 5875. This calculation checks the
+split enumeration separately from the history scores and prices.
+
+\begin{thebibliography}{10}
+\small
+\bibitem{rules}
+Al Zimmermann's Programming Contests.
+\ext{https://azspcs.com/Contest/AlphabetCityLight}{\emph{Alphabet City Light}.}
+Contest rules and scoring specification, 2014.
+
+\bibitem{report}
+Al Zimmermann's Programming Contests.
+\ext{https://azspcs.com/Contest/AlphabetCityLight/FinalReport}{\emph{Alphabet City Light: Final Report}.}
+Winning entries and post-contest solutions, 2014.
+
+\bibitem{fisher}
+Marshall L. Fisher.
+\ext{https://doi.org/10.1287/mnsc.27.1.1}{The Lagrangian relaxation method for solving integer programming problems.}
+\emph{Management Science} 27(1), 1--18, 1981.
+
+\bibitem{grant}
+Jeff Grant.
+\ext{https://digitalcommons.butler.edu/wordways/vol42/iss4/11/}{A 4470-point Scrabble game.}
+\emph{Word Ways} 42(4), article 11, 259--260, 2009.
+
+\bibitem{highs}
+HiGHS development team.
+\ext{https://highs.dev/}{\emph{HiGHS: High-performance parallel linear optimization software}.}
+Python interface \texttt{highspy}, version 1.16.1.
+
+\bibitem{data}
+Josephacoyne.
+\ext{https://github.com/Josephacoyne/wordmaster_-csw24-trainer/blob/a0c6d0527bea0971e07ad724e4e001c60187fb7f/CSW24.txt}{\texttt{CSW24.txt}, in \texttt{wordmaster\_-csw24-trainer}.}
+Third-party transcription, Git revision \texttt{a0c6d0527bea}.
+The exact normalized set is identified in Appendix~\ref{repro}.
+
+\bibitem{lampis}
+Michael Lampis, Valia Mitsou and Karolina So\l tys.
+\ext{https://arxiv.org/abs/1201.5298}{Scrabble is PSPACE-complete.}
+arXiv:1201.5298 [cs.CC], 2012.
+
+\bibitem{root}
+Stephen C. Root.
+\ext{https://digitalcommons.butler.edu/wordways/vol16/iss1/13/}{No-dictionary Scrabble revisited.}
+\emph{Word Ways} 16(1), article 13, 1983.
+
+\bibitem{stanley}
+A. J. Stanley.
+\ext{https://alastairstanley.com/scrabble.pdf}{\emph{Bounding Solitaire Scrabble Scores}.}
+Technical note, 31 December 2020.
+
+\bibitem{software}
+Colin Weinshenker.
+\ext{https://github.com/caweinshenker/scrabble-optimization/tree/123e96b2181391030d17c8927a503d715a4a583c}{\emph{Bounds for solitaire Scrabble}.}
+Earlier software, witness and comparison data, Git revision
+\texttt{123e96b21813}. The tables for the present result accompany
+this manuscript in \texttt{anc/}.
+\end{thebibliography}
+\end{document}

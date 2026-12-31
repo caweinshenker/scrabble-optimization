@@ -1,0 +1,80 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,booktabs,tikz}
+\definecolor{ink}{HTML}{123F57}
+\definecolor{TW}{HTML}{E3686A}
+\definecolor{DL}{HTML}{CEDDF7}
+\definecolor{old}{HTML}{F3F4F5}
+\usepackage[colorlinks=true,urlcolor=ink,pdftitle={How to read the solitaire Scrabble bound}]{hyperref}
+\input{values}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\topic}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1}\par\nobreak}
+\begin{document}
+{\sffamily\small\bfseries\color{ink} READER'S GUIDE \hfill SOLITAIRE SCRABBLE\par}
+\vspace{2pt}\hrule\vspace{10pt}
+{\LARGE\bfseries What does the bound actually prove?}\par
+One verified game scores \textbf{4083}. For the same rules and word list, every game
+scores \textbf{at most \bound}. The $\gap$-point gap is still open. The player can choose
+up to seven tiles from the remaining bag on each turn, and every word formed must
+pass the specified CSW24 list.
+
+\topic{Why the order matters}
+Look at column O just before turn 33. Here it runs left to right. Three small
+words are already there. The player adds the seven letters with a dot underneath.
+\begin{center}
+\begin{tikzpicture}[x=8.9mm,y=6.7mm,font=\sffamily]
+\foreach \p/\a/\b in {1/O/TW,2/X/white,3/Y/white,4/P/DL,5/H/old,6/E/old,7/N/old,8/B/TW,9/U/old,10/T/old,11/A/old,12/Z/DL,13/O/old,14/N/old,15/E/TW}{
+ \filldraw[fill=\b,draw=gray!60] (\p,0) rectangle ++(1,1);
+ \node[font=\large\sffamily\bfseries] at (\p+.5,.5) {\a};
+}
+\foreach \p in {1,2,3,4,8,12,15}{\fill[ink] (\p+.5,-.22) circle (1.65pt);}
+\foreach \p in {1,8,15}{\node[font=\scriptsize\sffamily\bfseries] at (\p+.5,1.36) {3W};}
+\foreach \p in {4,12}{\node[font=\scriptsize\sffamily\bfseries] at (\p+.5,1.36) {2L};}
+\foreach \a/\b in {5/8,9/12,13/15}{\draw[ink] (\a+.12,1.15)--(\a+.12,1.28)--(\b-.12,1.28)--(\b-.12,1.15);
+ \node[font=\scriptsize\sffamily,text=ink] at ({(\a+\b)/2},1.56) {old};}
+\end{tikzpicture}
+\end{center}
+The letters total 41. Doubling P and Z adds 13. All three red triple-word squares
+are new, so the word earns $(41+13)\times 3^3=1458$. Three crosses add 84,
+and playing seven tiles adds 50. That single turn earns \textbf{1592}. Place the
+Z earlier and its double-letter bonus disappears from this calculation.
+
+\topic{How can we rule out scores without playing every game?}
+The checker works backwards. For each possible word in each position, it tries
+every possible set of letters played last. Removing the dotted letters above leaves
+\texttt{HEN}, \texttt{UTA} and \texttt{ON}. The checker has already considered how much
+each shorter word could have earned. This way it counts earlier scores as well.
+
+Next it lets each row and column choose its own best history. That gives them
+too much freedom. For example, many rows might each want the only printed Z.
+The checker subtracts a price for each tile from the row and column scores and
+adds back a budget for one whole bag. For any real tile, the two charges together
+cannot exceed the amount added back for that tile. So this calculation can
+overestimate a game, but it cannot underestimate the best one.
+
+\topic{Why do only three cases appear in the proof?}
+A word that uses three triple-word squares must cover an entire edge, including
+both corners. A second such word needs the opposite edge. Every other edge
+shares a spent corner. That exhausts the possibilities.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Number of such words & None & One & Two\\
+\midrule
+Whole-game ceiling in this calculation & 3944 & 4691 & \bound\\
+\bottomrule
+\end{tabular}
+\end{center}
+The biggest estimate is $\tight$. Scores are integers, so \textbf{\until{} is ruled out}.
+To narrow the gap we can rule out more combinations of line histories, or
+find a legal game that beats 4083.
+
+\medskip\hrule\smallskip
+{\small See Sections 3--6 of \emph{Bounding the maximum score in solitaire Scrabble
+with a fixed lexicon} for the proof and Appendix A for all 34 turns.
+\href{https://azspcs.com/Contest/AlphabetCityLight}{Solitaire rules}
+$\cdot$ \href{https://github.com/Josephacoyne/wordmaster_-csw24-trainer/blob/a0c6d0527bea0971e07ad724e4e001c60187fb7f/CSW24.txt}{Word list}}
+\end{document}

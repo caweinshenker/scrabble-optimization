@@ -25,3 +25,9 @@ __pycache__/
 NWL*.txt
 CSW*.txt
 csw*.txt
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.pdf
+/paper/*.fls
+/paper/*.fdb_latexmk

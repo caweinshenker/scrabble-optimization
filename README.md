@@ -1,22 +1,38 @@
 # Bounds for solitaire Scrabble
 
-**4,083 ≤ maximum ≤ 4,999** for solitaire Scrabble with the English 100-tile bag, the specified CSW24 word list and free tile selection. The lower bound is a verified 34-turn replay. The upper bound is computer-assisted. The exact maximum remains open.
+**4,083 ≤ maximum ≤ 4,935** under free tile selection with the standard English bag and the specified CSW24 word list. A 34-turn game attains the lower bound. A computer-assisted proof rules out 4,936 or higher. The exact maximum remains open.
 
-[Read the paper](Scrabble-Bounds.pdf) · [Markdown](Scrabble-Bounds.md) · [Compare prior work](RELATED-WORK.md) · [Inspect the score sheet](audit.txt)
+[Read the preprint](Scrabble-Preprint.pdf) · [One-page guide](Scrabble-Readers-Guide.pdf) · [LaTeX and verification code](paper/) · [Download the preprint source](Scrabble-Preprint-Source.zip)
 
-To step through the game, download [Scrabble-4083.html](Scrabble-4083.html) and open it locally. The board was contributed to this project. The move order was reconstructed and verified independently.
+## The proof
 
-| Plays collecting three triple-word squares at once | Whole-game ceiling |
-|---|---:|
-| None | 3,944 |
-| One | 4,690 |
-| Two | 4,999 |
+Each legal game has zero, one or two words that collect three fresh triple-word premiums at once. Two such words must lie on opposite edges. A recurrence bounds the scoring history of each word. The proof then assigns separate prices to the row and column use of a tile at each of the 225 squares. Together those two prices cannot exceed that tile’s price in the bag. This covers every legal layout and move order.
 
-Every legal layout belongs to one of these cases. The proof includes all possible eligible edge spellings and leaves the interior open. The separate schedule experiments cannot establish global optimality.
+| Words collecting three triple-word premiums | Exact upper estimate | Integer upper bound |
+|---|---:|---:|
+| None | 3,944.884 | 3,944 |
+| One | 4,691.013 | 4,691 |
+| Two | 4,935.249 | 4,935 |
 
-## Reproduce
+Since game scores are integers, we round each estimate down. The largest of the three bounds is 64 points below the previous bound of 4,999. It permits different prices at squares with identical premium patterns because words have a reading direction. Two C++ programs agree on all 90 line maxima across the three cases. They use integer arithmetic and need no optimization software.
 
-Use Python 3.10+ and a C++20 compiler. The default compiler is g++. Set CXX to change it. Use --serial without OpenMP. From this directory run one of these commands.
+The [earlier paper](Scrabble-Bounds.pdf) used a different calculation that still gives a slightly stronger one-edge ceiling of 4,690. Combining that with the current proof leaves the global ceiling unchanged. The earlier trace files below describe that calculation only.
+
+## Verify the result
+
+Use Python 3.10+ and a C++20 compiler. The default compiler is g++. Set `CXX` to change it. Supply the [specific CSW24 transcription](https://github.com/Josephacoyne/wordmaster_-csw24-trainer/blob/a0c6d0527bea0971e07ad724e4e001c60187fb7f/CSW24.txt) separately. From the repository root run
+
+```sh
+python3 paper/anc/reproduce.py /path/to/CSW24.txt
+```
+
+The driver checks the dictionary and price file digests, replays the game, counts the 5,875 eligible edge spellings, and runs both integer checkers. See [expected results](paper/anc/expected.txt) and [verification notes](paper/anc/README.txt). Add `--serial` if your compiler lacks OpenMP. The full word list is omitted from this repository.
+
+### Replay and search
+
+[Score sheet](audit.txt) · [Move list](witness.moves) · [Prior work](RELATED-WORK.md)
+
+Download [Scrabble-4083.html](Scrabble-4083.html) and open it locally to step through the game. The board was contributed to this project. The move order was reconstructed and verified against every word on every turn.
 
 ```sh
 python3 run.py
@@ -24,7 +40,18 @@ python3 run.py /path/to/CSW24.txt
 python3 run.py /path/to/CSW24.txt --all --threads 6
 ```
 
-The first checks the replay and the fixed-grid certificate against the 140 listed dictionary words that occur as substrings on this grid. The second verifies the normalized dictionary hash, these substrings, the full global certificate and the coordinate-only search for the 34 turns at 4,083 and 4,084. The third repeats the schedule sweeps. Keep the full CSW24 data outside the repository. The source and normalization are in the paper. Keep file names unchanged. All accompanying checks are offline.
+The first command checks the replay and the fixed-grid certificate using the 140 included dictionary substrings. The second adds the full 4,935 proof and coordinate-only tests for the 34 turns at 4,083 and 4,084. The third also repeats the schedule sweeps. Those experiments are separate from the global proof.
+
+### Build the papers
+
+Run pdfLaTeX twice for the preprint to resolve citations. The references and board drawing are included in the source.
+
+```sh
+cd paper
+pdflatex main.tex
+pdflatex main.tex
+pdflatex guide.tex
+```
 
 ## Other reported games
 
@@ -36,16 +63,16 @@ The [literature review](RELATED-WORK.md) explains why the published 4,470 and 4,
 python3 comparisons/Check-Grant.py /path/to/CSW24.txt
 ```
 
-## Global bound
+## Earlier 4,999 proof and traces
 
-The core verifier needs no optimization library. It checks the price inequalities, enumerates word histories and considers every eligible outside spelling. Read pricing/checked.txt for the results. The number marked “pass first cutoff” refers to a necessary 4,084-point screen before connection charges. Use a normalized uppercase word list for these direct commands.
+The [earlier write-up](Scrabble-Bounds.md) and the files under `pricing/` reproduce the first published version of the bound. Its verifier needs no optimization library. It checks the price inequalities, enumerates word histories and considers every eligible outside spelling. Read pricing/checked.txt for the results. The number marked “pass first cutoff” refers to a necessary 4,084-point screen before connection charges. Use a normalized uppercase word list for these direct commands.
 
 ```sh
 c++ -std=c++20 -O3 -fopenmp pricing/proof.cpp -o proof
 OMP_NUM_THREADS=6 ./proof /path/to/words pricing/prices.txt --trace 5000 2>pairs.txt
 ```
 
-Each trace row has the two ordered words and the bounds in thousandths before and after extra tables. A trace includes pairs at or above the threshold after the initial support test. Evaluation can stop once a pair cannot affect either the threshold count or the maximum. The two-edge calculation is independent of the witness. The repository includes the 4,950 trace, where 153 pairs remained above the cutoff after tightening, and the 5,000 trace, where none remained. These are upper estimates. Feasibility of the surviving pairs is unknown.
+Each trace row has the two ordered words and the bounds in thousandths before and after extra tables. A trace includes pairs at or above the threshold after the initial support test. Evaluation can stop once a pair cannot affect either the threshold count or the maximum. The two-edge calculation is independent of the witness. The earlier calculation includes the 4,950 trace, where 153 pairs remained above the cutoff after tightening, and the 5,000 trace, where none remained. These are upper estimates. Feasibility of the surviving pairs is unknown.
 
 The price file starts with its table count. Each table stores the five-point deduction, 27 bag prices, and 18 × 15 × 27 line prices. Tile order is A–Z followed by blank. For each axis the nine line classes are the two outer lines, the middle and mirrored interior pairs from the outside in. The first three tables are for zero, one and two ×27 plays. Each extra table refines the last case. No training candidate or fixed spelling can eliminate a pair unless the independent integer checker verifies an upper bound.
 

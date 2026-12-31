@@ -1,3 +1,5 @@
+> **Earlier result.** The [current preprint](Scrabble-Preprint.pdf) lowers the global ceiling to 4,935. The calculation below documents the previous 4,999 bound.
+
 # The maximum score in solitaire Scrabble
 
 **4,083 ≤ maximum ≤ 4,999**
