@@ -1,0 +1,55 @@
+Build completed successfully.
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Pinned CSW24 list, 280,887 unique spellings
+Normalized SHA-256 4200a40a888042ac4fa95d42ed3de82952301401df62c395180cdc2e67d63893
+Length-ordered SHA-256 7e6eaa5f776bac75f9278c03f9ee012b87dfb2138ac70829afc447ccf872f2db
+'Solitaire.LocalCSW24.game4083' depends on axioms: [propext, Quot.sound]
+CSW24 verified. Generating untrusted history hints.
+0-3.txt  1936539 values, max 374
+0-9.txt  1936539 values, max 683
+0-27.txt  1936539 values, max 1595
+1-4.txt  1936539 values, max 322
+2-4.txt  1936539 values, max 276
+3-4.txt  1936539 values, max 305
+4-4.txt  1936539 values, max 263
+5-1.txt  1936539 values, max 186
+6-1.txt  1936539 values, max 178
+7-3.txt  1936539 values, max 331
+7-9.txt  1936539 values, max 513
+Checked 21,301,929 values across 11 files. Maximum 1595.
+'Solitaire.LocalCSW24.rejectEmpty' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+Empty suggestion table rejected. Starting 11 compiler-backed checks.
+Group  7  profile 7-9   92.74 s  hint SHA-256 fd45840850608cd9a69109ea77f34c0ab46cebf3a126ce59a2aabce1620959b0
+'Solitaire.LocalCSW24.receipt7' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+Group  5  profile 5-1   95.40 s  hint SHA-256 e708ebb221ea74a3674b6fa2073c4a4ecffa31f484e24ea55e6b21cccce97724
+'Solitaire.LocalCSW24.receipt5' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+Group  0  profile 0-9   96.97 s  hint SHA-256 5599a5115600b4f80b14c1a6feb84f69c17fc21dd943f25feafa8e4aa892e812
+'Solitaire.LocalCSW24.receipt0' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+Group  9  profile 0-3   101.41 s  hint SHA-256 594cd548647fa9e3badad0ba50204e14718cedb26ffc43e162c99069390962fe
+'Solitaire.LocalCSW24.receipt9' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+Group  6  profile 6-1   101.72 s  hint SHA-256 dc151a78d53e3043641ddc382aa6a3559858e9c2071aa04ba33d94e2188c3f50
+'Solitaire.LocalCSW24.receipt6' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+Group  3  profile 3-4   114.87 s  hint SHA-256 3b5cbf5084f17f6337b3c238f7caaf4de7754347cadc5635b219b4304c23dfc1
+'Solitaire.LocalCSW24.receipt3' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+Group 10  profile 7-3   115.23 s  hint SHA-256 595aa3d1afd59f8ebad19825ae525099cf47f939c9e1beb6bd83dc1829952279
+'Solitaire.LocalCSW24.receipt10' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+Group  4  profile 4-4   119.29 s  hint SHA-256 520bf183e959b1714f0ca1a788ddd51866b57629664c97e461bce8ca024b8f04
+'Solitaire.LocalCSW24.receipt4' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+Group  8  profile 0-27  121.61 s  hint SHA-256 7727e41fe2278eecefc996714b528a5cb91162874c715bee6c1993683d03eb9f
+'Solitaire.LocalCSW24.receipt8' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+Group  1  profile 1-4   122.95 s  hint SHA-256 d1a753a9b08bc98cc1230c1f28d4fa7267aabbbc517b18c5037ca3ee425dd79a
+'Solitaire.LocalCSW24.receipt1' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+Group  2  profile 2-4   125.23 s  hint SHA-256 c80fce4ac8e455a2e9fdea37d1bd40060b896252665f157eb872acbccc4a3051
+'Solitaire.LocalCSW24.receipt2' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+All 11 group proofs completed in 125.25 s with 11 workers.
+Solitaire.LocalCSW24.certified_interval :
+  stoppedScore (fun w => w ∈ csw24) witness 4083 ∧
+    ∀ (ms : List Move) (n : Int), stoppedScore (fun w => w ∈ csw24) ms n → n ≤ 4935
+Solitaire.LocalCSW24.full4935 {ms : List Move} {n : Nat} (play : legalScore (fun w => w ∈ csw24) ms n) : n ≤ 4935
+'Solitaire.LocalCSW24.game4083' depends on axioms: [propext, Quot.sound]
+'Solitaire.LocalCSW24.all_checked' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Solitaire.LocalCSW24.upper4935' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Solitaire.LocalCSW24.full4935' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Solitaire.LocalCSW24.certified_interval' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Lean accepted the CSW24 interval. The upper bound uses Lean.ofReduceBool.
+Total elapsed time including setup and build 150.30 s.

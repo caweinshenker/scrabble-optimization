@@ -2,7 +2,7 @@
 
 **4,083 ≤ maximum ≤ 4,935** under free tile selection with the standard English bag and the specified CSW24 word list. A 34-turn game attains the lower bound. A computer-assisted proof rules out 4,936 or higher. The exact maximum remains open.
 
-[Read the preprint](Scrabble-Preprint.pdf) · [One-page explainer](explainer.pdf)
+[Read the preprint](Scrabble-Preprint.pdf) · [One-page explainer](explainer.pdf) · [Lean addendum](Scrabble-Lean-Addendum.pdf)
 
 ## The proof
 
@@ -15,6 +15,18 @@ Each legal game has zero, one or two words that collect three fresh triple-word 
 | Two | 4,935.249 | 4,935 |
 
 Since game scores are integers, we round each estimate down. The largest of the three bounds is 64 points below the previous bound of 4,999. It permits different prices at squares with identical premium patterns because words have a reading direction. Two C++ programs agree on all 90 line maxima across the three cases. They use integer arithmetic and need no optimization software.
+
+## Lean verification
+
+[Lean 4.19 source and certificate data](Scrabble-Lean-Certified.zip) · [Theorem and verification log](Scrabble-Lean-Certification.txt)
+
+Lean accepted `Solitaire.LocalCSW24.certified_interval` for the specified 280,887-word list. The kernel checks the 4,083-point replay and the general proof. The upper bound uses `native_decide` for 11 numerical checks, so it also trusts the Lean compiler and runtime through `Lean.ofReduceBool`. Identifying the dictionary file with an official edition remains external.
+
+Extract the archive, enter `Scrabble-Lean` and run the following command with Lean 4.19, Python 3 and a C++20 compiler. The driver regenerates the large temporary tables locally.
+
+```sh
+python3 certify.py /path/to/CSW24.txt --jobs 6
+```
 
 ## Verify the result
 
