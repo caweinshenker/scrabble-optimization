@@ -53,8 +53,8 @@ We prove a computer-assisted upper bound of \bound{} for a specified
 score accumulated within each final run of letters. A price inequality
 then couples the row and column calculations through the common tile
 supply. The resulting certificate consists of three integer tables,
-one for each possible number of plays that cover three triple-word
-squares at once. Two implementations verify the tables without a
+one for each possible number of plays that use three fresh
+triple-word squares at once. Two implementations verify the tables without a
 linear programming solver. The exact optimum remains open.
 \end{abstract}
 
@@ -432,8 +432,9 @@ prices shared across reflected positions~\cite{software} and let
 all 225 positions vary separately, with opposite adjustments to
 the two directions at the same square. The dictionary need not
 be closed under reversal, so equal premium patterns alone give no
-reason to impose equal prices. We retained integer tables after
-rounding and evaluated~\eqref{bound} anew. Optimality of the linear
+reason to impose equal prices. We refined the two-edge table by
+adjusting both bag and local prices. We rounded the prices to
+integer thousandths and evaluated~\eqref{bound} anew. Optimality of the linear
 program and the numerical accuracy of its solver are unnecessary
 for Theorem~\ref{dual}.
 

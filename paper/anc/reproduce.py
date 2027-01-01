@@ -15,7 +15,7 @@ from verify import audit, read_words, BAG
 
 HERE = Path(__file__).resolve().parent
 WORDS = "4200a40a888042ac4fa95d42ed3de82952301401df62c395180cdc2e67d63893"
-PRICES = "696a49d1fadeb86361652a6080216e5ab016890138d07597476af2c7842b2dd6"
+PRICES = "813d01f31ff4deaabd05776a9773471670034ee43877312af8c069aa5a48fe8e"
 
 
 def require(ok, reason):

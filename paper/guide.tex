@@ -17,7 +17,7 @@
 \vspace{2pt}\hrule\vspace{10pt}
 {\LARGE\bfseries What does the bound actually prove?}\par
 One verified game scores \textbf{4083}. For the same rules and word list, every game
-scores \textbf{at most \bound}. The $\gap$-point gap is still open. The player can choose
+scores \textbf{at most \bound}. These bounds differ by $\gap$ points. The player can choose
 up to seven tiles from the remaining bag on each turn, and every word formed must
 pass the specified CSW24 list.
 
@@ -56,15 +56,15 @@ cannot exceed the amount added back for that tile. So this calculation can
 overestimate a game, but it cannot underestimate the best one.
 
 \topic{Why do only three cases appear in the proof?}
-A word that uses three triple-word squares must cover an entire edge, including
-both corners. A second such word needs the opposite edge. Every other edge
+A play using three fresh triple-word squares must span a whole edge, including
+both corners. A second such play needs the opposite edge. Every other edge
 shares a spent corner. That exhausts the possibilities.
 \begin{center}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-Number of such words & None & One & Two\\
+Number of such plays & None & One & Two\\
 \midrule
-Whole-game ceiling in this calculation & 3944 & 4691 & \bound\\
+Integer upper bound for the game & 3944 & 4691 & \bound\\
 \bottomrule
 \end{tabular}
 \end{center}

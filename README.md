@@ -1,10 +1,24 @@
 # Bounds for solitaire Scrabble
 
-**4,083 ≤ maximum ≤ 4,935** under free tile selection with the standard English bag and the specified CSW24 word list. A 34-turn game attains the lower bound. A computer-assisted proof rules out 4,936 or higher. The exact maximum remains open.
+**The best verified game here scores 4,083. Every game under the specified rules scores at most 4,876.** The exact maximum is open. We use free tile selection, the standard English bag and a fixed CSW24 word list.
+
+| Result | Evidence |
+|---|---|
+| 4,083 is attainable | [34-turn replay](audit.txt) checked by Lean |
+| At most 4,898 | [Preprint](Scrabble-Preprint.pdf) and [compiler-backed Lean proof](Scrabble-Lean-Addendum.pdf) |
+| At most 4,876 | [Additional edge-pair proof](endpoints/README.md) checked by two integer programs, outside Lean |
 
 [Read the preprint](Scrabble-Preprint.pdf) · [One-page explainer](explainer.pdf) · [Lean addendum](Scrabble-Lean-Addendum.pdf)
 
-## The proof
+## How the tighter bound works
+
+When two plays each use three fresh triple-word squares, their words determine the first and last letters of every line crossing them. The [additional calculation](endpoints/README.md) enforces these letters, checks the pair against the bag and takes the best valid estimate for each of 34,515,625 ordered spelling pairs. It does not prescribe the edge words or the interior geometry.
+
+```sh
+python3 endpoints/verify.py /path/to/CSW24.txt --threads 4
+```
+
+## The proof in Lean and the preprint
 
 Each legal game has zero, one or two words that collect three fresh triple-word premiums at once. Two such words must lie on opposite edges. A recurrence bounds the scoring history of each word. The proof then assigns separate prices to the row and column use of a tile at each of the 225 squares. Together those two prices cannot exceed that tile’s price in the bag. This covers every legal layout and move order.
 
@@ -12,9 +26,11 @@ Each legal game has zero, one or two words that collect three fresh triple-word 
 |---|---:|---:|
 | None | 3,944.884 | 3,944 |
 | One | 4,691.013 | 4,691 |
-| Two | 4,935.249 | 4,935 |
+| Two | 4,898.169 | 4,898 |
 
-Since game scores are integers, we round each estimate down. The largest of the three bounds is 64 points below the previous bound of 4,999. It permits different prices at squares with identical premium patterns because words have a reading direction. Two C++ programs agree on all 90 line maxima across the three cases. They use integer arithmetic and need no optimization software.
+Since game scores are integers, we round each estimate down. The largest of the three bounds is 37 points below the [previous bound of 4,935](https://github.com/caweinshenker/scrabble-optimization/commit/ab94ff90a03cefffdcbfec839921d6c77a03d219). We changed only the prices in the two-play case. The rules, dictionary, and set of legal boards are unchanged. Two C++ programs agree on all 90 line maxima across the three cases. They use integer arithmetic and need no optimization software.
+
+The [optional price search](refit/README.md) documents the optimization that produced the 4,898 certificate. Only the resulting integers are needed to check the proof.
 
 ## Lean verification
 
@@ -28,7 +44,7 @@ Extract the archive, enter `Scrabble-Lean` and run the following command with Le
 python3 certify.py /path/to/CSW24.txt --jobs 6
 ```
 
-## Verify the result
+## Verify the preprint with C++
 
 Use Python 3.10+ and a C++20 compiler. The default compiler is g++. Set `CXX` to change it. Supply the [specific CSW24 transcription](https://github.com/Josephacoyne/wordmaster_-csw24-trainer/blob/a0c6d0527bea0971e07ad724e4e001c60187fb7f/CSW24.txt) separately. From the repository root run
 
@@ -50,7 +66,7 @@ python3 run.py /path/to/CSW24.txt
 python3 run.py /path/to/CSW24.txt --all --threads 6
 ```
 
-The first command checks the replay and the fixed-grid certificate using the 140 included dictionary substrings. The second adds the full 4,935 proof and coordinate-only tests for the 34 turns at 4,083 and 4,084. The third also repeats the schedule sweeps. Those experiments are separate from the global proof.
+The first command checks the replay and the fixed-grid certificate using the 140 included dictionary substrings. The second adds the full 4,898 proof and coordinate-only tests for the 34 turns at 4,083 and 4,084. The third also repeats the schedule sweeps. Those experiments are separate from the global proof.
 
 ### Build the paper and explainer
 
