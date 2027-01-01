@@ -1,0 +1,42 @@
+BEST 4097
+A  7  6 CENTENA         placed=7 score=70
+A  7  6 CENTENAR        placed=1 score=10
+A  7  0 SESQUICENTENARY placed=7 score=401
+D  0  1 AGITABLE        placed=7 score=84
+A  4  1 AR              placed=1 score=2
+A  4  1 ARE             placed=1 score=3
+D  0  4 PRIEDIEU        placed=7 score=82
+D  3  3 SEMIQUOTE       placed=7 score=140
+D  0 10 GRAFFAGE        placed=7 score=82
+D  0 13 OuTTOWER        placed=7 score=86
+D  7  5 INVAsIVE        placed=7 score=79
+D  7  9 TILEROOT        placed=7 score=62
+D  7 12 AMARILLO        placed=7 score=76
+A  0  4 PU              placed=1 score=4
+A  0  4 PUD             placed=1 score=6
+A  0  8 ING             placed=2 score=4
+A 14  4 HE              placed=1 score=5
+A 14  4 HEN             placed=1 score=6
+A 14  8 UT              placed=1 score=2
+A 14  8 UTA             placed=1 score=3
+A 14 12 ON              placed=1 score=2
+D  1  0 AW              placed=2 score=13
+A  0  0 JACKPUDDINGHOOD placed=7 score=1331
+A 14  0 OXYPHENBUTAZONE placed=7 score=1508
+D 13  1 EX              placed=1 score=18
+A  3  0 ST              placed=1 score=18
+JACKPUDDINGHOOD
+AG..R.....R..u.
+WI..I.....A..T.
+ST.SE.....F..T.
+.ARED.....F..O.
+.B.MI.....A..W.
+.L.IE.....G..E.
+SESQUICENTENARY
+...U.N...I..M..
+...O.V...L..A..
+...T.A...E..R..
+...E.s...R..I..
+.....I...O..L..
+.E...V...O..L..
+OXYPHENBUTAZONE

@@ -1,0 +1,40 @@
+ 1  8B   LAWLIKE 36 + bonus 50   (+86)   86
+ 2  H3   PROGRESS 12 + bonus 50   (+62)   148
+ 3  H1   UNPROGRESSIVELY 252 + bonus 50   (+302)   450
+ 4  B7   ALIEnIST 18 + bonus 50   (+68)   518
+ 5  7A   EA 2   (+2)   520
+ 6  A6   TE 2   (+2)   522
+ 7  A4   ROTE 5   (+5)   527
+ 8  9A   HI 5   (+5)   532
+ 9 11A   In 1   (+1)   533
+10 13A   US 2   (+2)   535
+11  D7   OW 5   (+5)   540
+12  D6   LOW 6   (+6)   546
+13 11E   VAGINATE 48 + bonus 50   (+98)   644
+14 L10   WE 5   (+5)   649
+15  L9   AWE 6   (+6)   655
+16  M8   VAGINATED 14 + WO 5 + AB 7 + ABODInG 26 + bonus 50   (+102)   757
+17  D3   DEFLOWERER 68 + EVAGINATED 15 + bonus 50   (+133)   890
+18  3C   ID 6   (+6)   896
+19  3B   AID 4   (+4)   900
+20  2A   IT 4 + TA 4   (+8)   908
+21  A1   MICROTECHNIQUES 1161 + CAID 7 + CLAWLIKE 51 + NE 2 + QI 21 + ET 2 + bonus 50   (+1294)   2202
+22 10L   WOO 8   (+8)   2210
+23  O9   WOOT 7 + UT 2   (+9)   2219
+24  O9   UTA 3   (+3)   2222
+25 14M   GI 6   (+6)   2228
+26 O13   GIN 4 + ON 2   (+6)   2234
+27 12M   IT 2   (+2)   2236
+28  L3   UNDERJAWED 120 + JA 17 + DIT 8 + bonus 50   (+195)   2431
+29  8L   JAM 12   (+12)   2443
+30  N7   AM 4   (+4)   2447
+31  6N   FE 13 + FAM 16   (+29)   2476
+32  O5   HE 5   (+5)   2481
+33  7N   AN 2 + HEN 6   (+8)   2489
+34  O1   JAMB 45 + DITZ 24 + OXYPHENBUTAZONE 1458 + bonus 50   (+1577)   4066
+35  2N   OX 18   (+18)   4084
+Draw order (? is a blank): LAWLIKEPROGRSSUNIVELYAIE?ISTETROHIUOLVAGNATEWAABODI?GDEFERERIAITMCCNQESOUTAIONTUNDERJDMAFEHNOXYPBZEO
+Distinct words: AB ABODING AID ALIENIST AM AN AWE CAID CLAWLIKE DEFLOWERER DIT DITZ EA ET EVAGINATED FAM FE GI GIN HE HEN HI ID IN IT JA JAM JAMB LAWLIKE LOW MICROTECHNIQUES NE ON OW OX OXYPHENBUTAZONE PROGRESS QI ROTE TA TE UNDERJAWED UNPROGRESSIVELY US UT UTA VAGINATE VAGINATED WE WO WOO WOOT
+53 word scores, 52 distinct spellings, 100 tiles
+3584 word points + 500 bonuses - 0 unused = 4084
+All words accepted by the supplied list of 280,887 entries.

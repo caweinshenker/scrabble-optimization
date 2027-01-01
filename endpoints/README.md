@@ -1,12 +1,12 @@
 # Bounding two opposite edges together
 
-**Every score is at most 4,876** for the [preprint's rules and word list](../Scrabble-Preprint.pdf). The lower certificate is the [4,083-point replay](../audit.txt). The gap between those certificates is 793 points. No construction at 4,876 is claimed.
+**Every score is at most 4,876** for the [preprint's rules and word list](../Scrabble-Preprint.pdf). The lower certificate is the [4,084-point replay](../paper/anc/scores.txt). The gap between those certificates is 792 points. No construction at 4,876 is claimed.
 
-This is a separate integer calculation. Lean verifies the bounds from the preprint through 4,898. The endpoint refinement below has been checked by two C++ programs and has not been formalized in Lean.
+Section 7 of the preprint describes this integer calculation. The archived Lean certificate verifies [4,083, 4,898]. The endpoint refinement below has been checked by two C++ programs and has not been formalized in Lean.
 
 ## What changes
 
-The preprint gives an independent maximum to each row and column, subject to tile prices. Its best spellings on crossing lines may disagree. When a game contains two plays with word multiplier 27, the two opposite edges determine the first and last displayed letters of **every** perpendicular line. Requiring those letters to agree rules out some incompatible maxima. It also lets the proof charge for blanks that the two words require jointly.
+The preprint’s initial bound gives an independent maximum to each row and column, subject to tile prices. Its best spellings on crossing lines may disagree. When a game contains two plays with word multiplier 27, the two opposite edges determine the first and last displayed letters of **every** perpendicular line. Requiring those letters to agree rules out some incompatible maxima. It also lets the proof charge for blanks that the two words require jointly.
 
 The preprint proves the other cases give at most 3,944 and 4,691 points. For the remaining case, transpose if necessary to put the two plays across the top and bottom edges. This preserves reading direction, word scores and legality. Each of those words spans the full board on its last scoring event because it uses all three fresh triple-word squares on that edge. Let their ordered spellings be $u,v$. The two need not occur in that order.
 

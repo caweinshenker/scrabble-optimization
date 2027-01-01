@@ -135,23 +135,34 @@ int replay(const Board &g, const string &path) {
     return total;
 }
 
-// Specific to witness.board. H and G8:G11 take the central vertical
-// words. The five junctions split vertical and horizontal scoring.
+// Each witness uses a separate cut. The central sector scores the
+// vertical direction at each junction, the side scores the horizontal.
+// Verify that every adjacent pair in the input agrees on its owner.
 struct Cut {
     array<int,N> side{}, junction{};
     int bits=0;
     explicit Cut(const Board &g) {
         for (int r=1;r<=15;++r) require(g.letter[r*S+8],"Column H must be full");
-        // H, KAIL in G, and horizontal AS and IS stay in the center.
+        // The 4084 grid has columns D and H in the center. On the
+        // 4083 grid H, KAIL in G, and horizontal AS and IS stay there.
+        const bool useD = g.letter[11*S+4] != 0;
         for(int p:g.tiles){
             int x=p%S,y=p/S;
-            if(x==8||(x==7&&y>=8&&y<=11)){
+            if(useD && (x==4||x==8)){
+                if(y==8||y==11||(x==4&&y==3)){
+                    junction[p]=1<<bits++;
+                    side[p]=y==11?2:1;
+                }
+            } else if(!useD && (x==8||(x==7&&y>=8&&y<=11))){
                 if(y==8||y==11||(x==8&&y==2)){
                     junction[p]=1<<bits++;
                     side[p]=y==11?2:1;
                 }
-            } else side[p]=x<8&&y!=11 || (y==11&&x<5) ?1:2;
+            } else {
+                side[p]=(x<8 && y!=11) || (y==11 && x<(useD?4:5)) ? 1 : 2;
+            }
         }
+        require(bits==5 && junction[middle],"Expected five junctions including H8");
         for(int p:g.tiles)for(int d:{1,S})if(g.letter[p+d]){
             int own1=owner(p,d),own2=owner(p+d,d);
             require(own1==own2,"wrong partition");
@@ -201,7 +212,7 @@ struct Sector {
             }
         }
         for (int p:g.tiles) if (bit[p]) for (int d:{1,S}) {
-            // H's vertical words belong exclusively to the central sector.
+            // A junction belongs to both sectors but each direction has one owner.
             if (cut.owner(p,d)!=owner) continue;
             string word;
             Mask span=0;
@@ -268,7 +279,8 @@ struct Sector {
                 if (cache[next+k]==impossible) continue;
                 auto [a,b]=local[k];
                 int value=s.points-s.loss[a]-s.loss[b]+cache[next+k];
-                if(k==0&&value>cache[at+k]) trace[old]=fresh;cache[at+k]=max(cache[at+k],value);
+                if(k==0 && value>cache[at+k]) trace[old]=fresh;
+                cache[at+k]=max(cache[at+k],value);
             }
         };
         Mask need=(!old?bit[middle]:0);
@@ -341,7 +353,7 @@ void check(const string &base) {
         cout<<"Sector "<<i<<": "<<part.cells<<" cells, "<<part.states<<" states\n";
     }
     vector<int> upper(board.placements.size(),impossible);
-    cout<<" mask  west     H  east   sum  best over blanks\n";
+    cout<<" mask  west  core  east   sum  best over blanks\n";
     for (int m=0;m<(1<<cut.bits);++m) {
         int maximum=impossible;
         for (size_t k=0;k<upper.size();++k) {

@@ -1,0 +1,42 @@
+BEST 4094
+A  7  6 CENTENA         placed=7 score=70
+A  7  6 CENTENAR        placed=1 score=10
+A  7  0 SESQUICENTENARY placed=7 score=401
+D  0  1 AMOVABLE        placed=7 score=92
+A  4  1 AW              placed=1 score=5
+A  4  1 AWE             placed=1 score=6
+D  0  4 PRIEDIEU        placed=7 score=88
+D  3  3 RESEQUENT       placed=7 score=130
+A  0  4 PUD             placed=2 score=6
+D  1  0 AW              placed=2 score=14
+D  0  9 NATALIsT        placed=7 score=61
+D  0 13 OLIGOMER        placed=7 score=84
+A  0  8 IN              placed=1 score=2
+A  0 12 OO              placed=1 score=2
+A  0  0 JACKPUDDINGHOOD placed=7 score=1331
+D  7  5 IRRORATE        placed=7 score=62
+A 14  4 HE              placed=1 score=5
+A 14  4 HEN             placed=1 score=6
+D  7 10 EFFLuVIA        placed=7 score=82
+D  0 13 OLIGOMERISATION placed=7 score=90
+A 14  9 TA              placed=1 score=2
+A 14  8 UTA             placed=1 score=3
+A 14 12 ON              placed=1 score=2
+A 14  0 OXYPHENBUTAZONE placed=7 score=1508
+D 13  1 EX              placed=1 score=18
+A  2  0 WOG             placed=1 score=14
+JACKPUDDINGHOOD
+AM..R....A...L.
+WOG.I....T...I.
+.V.RE....A...G.
+.AWED....L...O.
+.B.SI....I...M.
+.L.EE....s...E.
+SESQUICENTENARY
+...U.R....F..I.
+...E.R....F..S.
+...N.O....L..A.
+...T.R....u..T.
+.....A....V..I.
+.E...T....I..O.
+OXYPHENBUTAZONE

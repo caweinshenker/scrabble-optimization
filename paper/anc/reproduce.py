@@ -64,9 +64,9 @@ def main():
     prices = HERE/"prices.txt"
     require(hashlib.sha256(prices.read_bytes()).hexdigest() == PRICES, "Price digest mismatch")
     moves = (HERE/"witness.moves").read_text().splitlines()
-    score, grid, seen = audit(moves, lex, 4083, False)
+    score, grid, seen = audit(moves, lex, 4084, False)
     require(grid == "".join((HERE/"witness.board").read_text().split()), "Witness grid mismatch")
-    require(len(moves)==34 and grid.count(".")==125 and len(seen)==55,"Witness mismatch")
+    require(len(moves)==35 and grid.count(".")==125 and len(seen)==52,"Witness mismatch")
     print("Legal lower certificate:", score, "in", len(moves), "moves",flush=True)
     count_edges(lex)
     env = dict(os.environ,OMP_NUM_THREADS=str(args.threads))
@@ -100,7 +100,7 @@ def main():
     require(direct.endswith(f"integer upper bound {upper}\n")
             and alt.endswith(f"Global upper bound {upper}\n"),"Floor mismatch")
     require("Eligible x27 spellings: 5875\n" in alt,"Edge count mismatch")
-    print(f"Verified interval [{score}, {upper}]. Both checks agree on all 90 lines.")
+    print(f"Verified interval before conditioning on endpoints [{score}, {upper}]. Both checks agree on all 90 lines.")
 
 
 if __name__ == "__main__":

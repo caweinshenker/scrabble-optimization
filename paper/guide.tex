@@ -16,13 +16,13 @@
 {\sffamily\small\bfseries\color{ink} READER'S GUIDE \hfill SOLITAIRE SCRABBLE\par}
 \vspace{2pt}\hrule\vspace{10pt}
 {\LARGE\bfseries What does the bound actually prove?}\par
-One verified game scores \textbf{4083}. For the same rules and word list, every game
-scores \textbf{at most \bound}. These bounds differ by $\gap$ points. The player can choose
+One verified game scores \textbf{4084}. For the same rules and word list, every game
+scores \textbf{at most \strongbound}. These bounds differ by $\gap$ points. The player can choose
 up to seven tiles from the remaining bag on each turn, and every word formed must
 pass the specified CSW24 list.
 
 \topic{Why the order matters}
-Look at column O just before turn 33. Here it runs left to right. Three small
+Look at column O just before turn 34. Here it runs left to right. Three small
 words are already there. The player adds the seven letters with a dot underneath.
 \begin{center}
 \begin{tikzpicture}[x=8.9mm,y=6.7mm,font=\sffamily]
@@ -38,8 +38,8 @@ words are already there. The player adds the seven letters with a dot underneath
 \end{tikzpicture}
 \end{center}
 The letters total 41. Doubling P and Z adds 13. All three red triple-word squares
-are new, so the word earns $(41+13)\times 3^3=1458$. Three crosses add 84,
-and playing seven tiles adds 50. That single turn earns \textbf{1592}. Place the
+are new, so the word earns $(41+13)\times 3^3=1458$. \texttt{JAMB} and \texttt{DITZ} add 69,
+and playing seven tiles adds 50. That single turn earns \textbf{1577}. Place the
 Z earlier and its double-letter bonus disappears from this calculation.
 
 \topic{How can we rule out scores without playing every game?}
@@ -64,17 +64,19 @@ shares a spent corner. That exhausts the possibilities.
 \toprule
 Number of such plays & None & One & Two\\
 \midrule
-Integer upper bound for the game & 3944 & 4691 & \bound\\
+Integer upper bound for the game & 3944 & 4691 & \strongbound\\
 \bottomrule
 \end{tabular}
 \end{center}
-The biggest estimate is $\tight$. Scores are integers, so \textbf{\until{} is ruled out}.
-To narrow the gap we can rule out more combinations of line histories, or
-find a legal game that beats 4083.
+With two triple-edge words, their spellings fix both ends of every column
+in the horizontal orientation. Requiring these letters to agree lowers the estimate
+from $\tight$ to $\strongtight$. Scores are integers, so the upper bound is
+\textbf{\strongbound}. The best score on the exact letter grid in Appendix A is
+4084. Any improvement must change that grid.
 
 \medskip\hrule\smallskip
-{\small See Sections 3--6 of \emph{Bounding the maximum score in solitaire Scrabble
-with a fixed lexicon} for the proof and Appendix A for all 34 turns.
+{\small See Sections 3--7 of \emph{Bounding the maximum score in solitaire Scrabble
+with a fixed lexicon} for the proof and Appendix A for all 35 turns.
 \href{https://azspcs.com/Contest/AlphabetCityLight}{Solitaire rules}
 $\cdot$ \href{https://github.com/Josephacoyne/wordmaster_-csw24-trainer/blob/a0c6d0527bea0971e07ad724e4e001c60187fb7f/CSW24.txt}{Word list}}
 \end{document}

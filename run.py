@@ -1,4 +1,4 @@
-"""Reproduce the solitaire replay, score bounds, and optional schedule sweep."""
+"""Reproduce both solitaire replays, score bounds, and optional schedule sweep."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import argparse, hashlib, os, subprocess, sys
@@ -18,18 +18,26 @@ def main():
     p.add_argument('--threads',type=int,default=6)
     args=p.parse_args()
     if args.wordfile is None and args.all:p.error('--all needs a CSW24 text file')
-    src=args.wordfile.resolve() if args.wordfile else HERE/'relevant.txt'
+    src=args.wordfile.resolve() if args.wordfile else None
     os.chdir(HERE)
-    lex=read_words(src)
     if args.wordfile:
+        lex=read_words(src)
         b=('\n'.join(sorted(lex))+'\n').encode('ascii')
         if hashlib.sha256(b).hexdigest()!=EXPECTED:raise ValueError('CSW24 transcription or normalization differs')
-    else:print('Offline replay and fixed-grid proof against the included substring list only.',flush=True)
-    history=Path('witness.moves').read_text().splitlines()
-    score,grid,_=audit(history,lex,4083,False)
-    if grid!=''.join(Path('witness.board').read_text().split()):raise ValueError('Letter grid mismatch')
-    if relevant(grid,lex)!=read_words('relevant.txt'):raise ValueError('Inconsistent substring list')
-    print('Verified replay',score,'in',len(history),'turns.',flush=True)
+    else:print('Offline replays and fixed-grid proofs use the included substring lists only.',flush=True)
+    # Keep the earlier grid for the Lean and schedule comparisons.
+    examples=[(Path("paper/anc/witness"),4084),(Path("witness"),4083)]
+    for base,expected in examples:
+        subset=read_words(base.with_name("relevant.txt"))
+        vocab=lex if src else subset
+        history=base.with_suffix(".moves").read_text().splitlines()
+        score,grid,_=audit(history,vocab,expected,False)
+        if grid!=''.join(base.with_suffix(".board").read_text().split()):
+            raise ValueError(f'Letter grid mismatch at {base}')
+        if relevant(grid,vocab)!=subset:
+            raise ValueError(f'Inconsistent substring list at {base}')
+        print('Verified replay',score,'in',len(history),'turns.',flush=True)
+    control=Path("witness.moves").read_text().splitlines()
     with TemporaryDirectory() as td:
         td=Path(td)
         env={**os.environ,'OMP_NUM_THREADS':str(args.threads)}
@@ -44,15 +52,18 @@ def main():
         if args.wordfile:
             src=td/'words';src.write_bytes(b)
         part=compile('partition.cpp')
-        fixed=run([part,src,'witness'],stdout=subprocess.PIPE).stdout
-        print('\n'.join(fixed.strip().splitlines()[-3:]),flush=True)
+        for base,expected in examples:
+            fixed=run([part,src or base.with_name("relevant.txt"),base],stdout=subprocess.PIPE).stdout
+            if not fixed.strip().endswith(f'CERTIFIED {base} = {expected}'):
+                raise ValueError(f'Fixed-grid result mismatch at {base}')
+            print('\n'.join(fixed.strip().splitlines()[-3:]),flush=True)
         if not args.wordfile:return
         proof=[sys.executable, "-B", "paper/anc/reproduce.py", src, "--threads", str(args.threads)]
         if args.serial:proof.append("--serial")
         run(proof)
         solver=compile('search.cpp',True)
         one=td/'solo'
-        one.write_text('witness '+blocks(history)+'\n')
+        one.write_text('witness '+blocks(control)+'\n')
         def solve(file,target,expected):
             print('Testing',file,'at',target,flush=True)
             out=td/'run.out'
