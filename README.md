@@ -2,7 +2,7 @@
 
 **4,083 ≤ maximum ≤ 4,935** under free tile selection with the standard English bag and the specified CSW24 word list. A 34-turn game attains the lower bound. A computer-assisted proof rules out 4,936 or higher. The exact maximum remains open.
 
-[Read the preprint](Scrabble-Preprint.pdf) · [One-page guide](Scrabble-Readers-Guide.pdf) · [LaTeX and verification code](paper/) · [Download the preprint source](Scrabble-Preprint-Source.zip)
+[Read the preprint](Scrabble-Preprint.pdf) · [One-page explainer](explainer.pdf)
 
 ## The proof
 
@@ -15,8 +15,6 @@ Each legal game has zero, one or two words that collect three fresh triple-word 
 | Two | 4,935.249 | 4,935 |
 
 Since game scores are integers, we round each estimate down. The largest of the three bounds is 64 points below the previous bound of 4,999. It permits different prices at squares with identical premium patterns because words have a reading direction. Two C++ programs agree on all 90 line maxima across the three cases. They use integer arithmetic and need no optimization software.
-
-The [earlier paper](Scrabble-Bounds.pdf) used a different calculation that still gives a slightly stronger one-edge ceiling of 4,690. Combining that with the current proof leaves the global ceiling unchanged. The earlier trace files below describe that calculation only.
 
 ## Verify the result
 
@@ -42,15 +40,18 @@ python3 run.py /path/to/CSW24.txt --all --threads 6
 
 The first command checks the replay and the fixed-grid certificate using the 140 included dictionary substrings. The second adds the full 4,935 proof and coordinate-only tests for the 34 turns at 4,083 and 4,084. The third also repeats the schedule sweeps. Those experiments are separate from the global proof.
 
-### Build the papers
+### Build the paper and explainer
 
-Run pdfLaTeX twice for the preprint to resolve citations. The references and board drawing are included in the source.
+The [LaTeX sources](paper/) include the references and board drawing. From the repository root, run these commands to rebuild both PDFs.
 
 ```sh
 cd paper
 pdflatex main.tex
 pdflatex main.tex
 pdflatex guide.tex
+pdflatex guide.tex
+cp main.pdf ../Scrabble-Preprint.pdf
+cp guide.pdf ../explainer.pdf
 ```
 
 ## Other reported games
@@ -63,9 +64,9 @@ The [literature review](RELATED-WORK.md) explains why the published 4,470 and 4,
 python3 comparisons/Check-Grant.py /path/to/CSW24.txt
 ```
 
-## Earlier 4,999 proof and traces
+## Historical verification data
 
-The [earlier write-up](Scrabble-Bounds.md) and the files under `pricing/` reproduce the first published version of the bound. Its verifier needs no optimization library. It checks the price inequalities, enumerates word histories and considers every eligible outside spelling. Read pricing/checked.txt for the results. The number marked “pass first cutoff” refers to a necessary 4,084-point screen before connection charges. Use a normalized uppercase word list for these direct commands.
+The files under `pricing/` reproduce the earlier 4,999 bound. Its verifier needs no optimization library. It checks the price inequalities, enumerates word histories and considers every eligible outside spelling. Read pricing/checked.txt for the results. The number marked “pass first cutoff” refers to a necessary 4,084-point screen before connection charges. Use a normalized uppercase word list for these direct commands.
 
 ```sh
 c++ -std=c++20 -O3 -fopenmp pricing/proof.cpp -o proof
